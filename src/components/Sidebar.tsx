@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const Navigation = () => {
+const Sidebar = () => {
   const pathname = usePathname();
 
   const navigationItems = [
@@ -15,18 +15,22 @@ const Navigation = () => {
   ];
 
   return (
-    <nav className="bg-gray-800 text-white p-4">
-      <div className="container mx-auto">
-        <div className="flex items-center justify-between">
-          <Link href="/dashboard" className="text-xl font-bold">
-            ClarityOne
-          </Link>
-          <div className="flex space-x-4">
-            {navigationItems.map((item) => (
+    <aside className="fixed left-0 top-0 h-full w-64 bg-gray-800 text-white flex flex-col">
+      {/* Brand/Logo */}
+      <div className="p-6 border-b border-gray-700">
+        <Link href="/dashboard" className="text-xl font-bold">
+          ClarityOne
+        </Link>
+      </div>
+      
+      {/* Navigation */}
+      <nav className="flex-1 p-4">
+        <ul className="space-y-2">
+          {navigationItems.map((item) => (
+            <li key={item.href}>
               <Link
-                key={item.href}
                 href={item.href}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                className={`block px-4 py-3 rounded-md text-sm font-medium transition-colors ${
                   pathname === item.href
                     ? 'bg-gray-900 text-white'
                     : 'text-gray-300 hover:bg-gray-700 hover:text-white'
@@ -34,12 +38,12 @@ const Navigation = () => {
               >
                 {item.label}
               </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-    </nav>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
   );
 };
 
-export default Navigation;
+export default Sidebar;

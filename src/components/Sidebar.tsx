@@ -2,20 +2,21 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Image from 'next/image';
 
 const Sidebar = () => {
   const pathname = usePathname();
 
   const navigationItems = [
-    { href: '/dashboard', label: 'Dashboard' },
-    { href: '/insights', label: 'Insights' },
-    { href: '/simulator', label: 'Simulator' },
-    { href: '/meetings', label: 'Meetings' },
-    { href: '/my-documents', label: 'My Documents' },
+    { href: '/dashboard', label: 'Dashboard', icon: '/icons/dashboard.svg' },
+    { href: '/insights', label: 'Insights', icon: '/icons/insights.svg' },
+    { href: '/simulator', label: 'Simulator', icon: '/icons/simulator.svg' },
+    { href: '/meetings', label: 'Meetings', icon: '/icons/meeting.svg' },
+    { href: '/my-documents', label: 'My Documents', icon: '/icons/mydocument.svg' },
   ];
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 bg-gray-800 text-white flex flex-col">
+    <aside className="fixed left-0 top-0 h-full w-64 text-white flex flex-col" style={{backgroundColor: '#11102B'}}>
       {/* Brand/Logo */}
       <div className="p-6 border-b border-gray-700 flex items-center gap-3">
         {/* Simple logo SVG */}
@@ -25,11 +26,11 @@ const Sidebar = () => {
           <path d="M16 22V10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
         <Link href="/dashboard" className="text-xl font-bold">
-          ClarityOne Meeting Companion
+          ClarityOne
         </Link>
       </div>
       {/* Profile Section */}
-      <div className="flex items-center gap-3 p-4 ">
+      <div className="flex items-center gap-3 p-4">
         <div className="w-10 h-10 flex items-center justify-center bg-white text-gray-800 rounded-full font-bold text-lg">
           {/* Simple profile icon: initials */}
           CT
@@ -43,12 +44,21 @@ const Sidebar = () => {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className={`block px-4 py-3 rounded-md text-sm font-medium transition-colors ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-colors ${
                   pathname === item.href
-                    ? 'bg-gray-900 text-white'
+                    ? 'text-white'
                     : 'text-gray-300 hover:bg-gray-700 hover:text-white'
                 }`}
+                style={pathname === item.href ? {backgroundColor: '#3A376C', color: '#FDA400'} : {}}
               >
+                <Image 
+                  src={item.icon} 
+                  alt={`${item.label} icon`} 
+                  width={20} 
+                  height={20}
+                  className={pathname === item.href ? 'brightness-0 saturate-100' : 'brightness-0 saturate-100 opacity-70'}
+                  style={pathname === item.href ? {filter: 'brightness(0) saturate(100%) invert(74%) sepia(96%) saturate(460%) hue-rotate(359deg) brightness(102%) contrast(97%)'} : {}}
+                />
                 {item.label}
               </Link>
             </li>

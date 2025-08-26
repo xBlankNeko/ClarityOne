@@ -146,12 +146,20 @@ export default function Meetings() {
         <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-md border">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-xl font-semibold">Upcoming Meetings</h2>
-            <button 
-              onClick={() => setShowCalendarModal(true)}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
-            >
-              📅 Open Calendar
-            </button>
+            <div className="flex items-center gap-3">
+              <button 
+                onClick={() => showInfo('Request Meeting functionality coming soon')}
+                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
+              >
+                📝 Request Meeting
+              </button>
+              <button 
+                onClick={() => setShowCalendarModal(true)}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+              >
+                📅 Open Calendar
+              </button>
+            </div>
           </div>
           
           <div className="space-y-4">

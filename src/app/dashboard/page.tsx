@@ -1,30 +1,38 @@
 import type { Metadata } from "next";
+import StatCards from "@/components/StatCards";
+import PortfolioProjection from "@/components/PortfolioProjection";
+import SmartSuggestions from "@/components/SmartSuggestions";
+import RecentActivity from "@/components/RecentActivity";
+import PortfolioAllocation from "@/components/PortfolioAllocation";
 
 export const metadata: Metadata = {
   title: "Dashboard - ClarityOne",
-  description: "Main dashboard for ClarityOne application",
+  description: "Wealth management dashboard for portfolio overview and insights",
 };
 
 export default function Dashboard() {
   return (
-    <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">Dashboard</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-md border">
-          <h2 className="text-xl font-semibold mb-2">Quick Stats</h2>
-          <p className="text-gray-600">Overview of your key metrics and activities</p>
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Wealth Management Dashboard</h1>
+          <p className="text-gray-600">Monitor your portfolio performance and get personalized insights</p>
         </div>
-        <div className="bg-white p-6 rounded-lg shadow-md border">
-          <h2 className="text-xl font-semibold mb-2">Recent Activity</h2>
-          <p className="text-gray-600">Latest updates and changes</p>
+
+        {/* Stat Cards */}
+        <StatCards />
+
+        {/* Middle Section: Projection and Suggestions */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <PortfolioProjection />
+          <SmartSuggestions />
         </div>
-        <div className="bg-white p-6 rounded-lg shadow-md border">
-          <h2 className="text-xl font-semibold mb-2">Upcoming Meetings</h2>
-          <p className="text-gray-600">Your scheduled meetings and events</p>
-        </div>
-        <div className="bg-white p-6 rounded-lg shadow-md border">
-          <h2 className="text-xl font-semibold mb-2">Documents</h2>
-          <p className="text-gray-600">Recently accessed documents</p>
+
+        {/* Bottom Section: Activity and Allocation */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <RecentActivity />
+          <PortfolioAllocation />
         </div>
       </div>
     </div>

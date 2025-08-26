@@ -13,6 +13,8 @@ const Sidebar = () => {
     { href: '/simulator', label: 'Simulator', icon: '/icons/simulator.svg' },
     { href: '/meetings', label: 'Meetings', icon: '/icons/meeting.svg' },
     { href: '/my-documents', label: 'My Documents', icon: '/icons/mydocument.svg' },
+    { href: '/setting', label: 'Settings', icon: '/icons/setting.svg' },
+    { href: '/logout', label: 'Logout', icon: '/icons/logout.svg' },
   ];
 
   // Helper: always apply white filter to icons

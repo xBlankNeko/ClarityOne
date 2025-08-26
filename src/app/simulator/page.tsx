@@ -236,34 +236,41 @@ Feel free to upload documents or ask specific questions about your investments!`
   };
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">AI Financial Advisor</h1>
-        <div className="flex gap-3">
-          <button
-            onClick={() => setShowSaveModal(true)}
-            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-          >
-            💾 Save Conversation
-          </button>
-          <button
-            onClick={() => setShowSaveModal(true)}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-          >
-            📨 Save & Send to WM
-          </button>
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">AI Financial Advisor</h1>
+              <p className="text-gray-600">Get intelligent portfolio insights and investment guidance</p>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowSaveModal(true)}
+                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+              >
+                💾 Save Conversation
+              </button>
+              <button
+                onClick={() => setShowSaveModal(true)}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                📨 Save & Send to WM
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Simulation Tools Sidebar */}
-        <div className="lg:col-span-1">
-          <div className="bg-white p-6 rounded-xl shadow-md border">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Simulation Tools Sidebar */}
+          <div className="lg:col-span-1">
+            <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
             <h2 className="text-xl font-semibold mb-4">Quick Simulations</h2>
             <div className="space-y-3">
               <button
                 onClick={() => setCurrentMessage('Run a portfolio optimization scenario')}
-                className="w-full p-3 text-left border rounded-lg hover:bg-gray-50 transition-colors"
+                className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <div className="text-sm font-medium">📈 Portfolio Optimization</div>
                 <div className="text-xs text-gray-500 mt-1">Optimize asset allocation</div>
@@ -271,7 +278,7 @@ Feel free to upload documents or ask specific questions about your investments!`
               
               <button
                 onClick={() => setCurrentMessage('Perform a comprehensive risk assessment')}
-                className="w-full p-3 text-left border rounded-lg hover:bg-gray-50 transition-colors"
+                className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <div className="text-sm font-medium">⚠️ Risk Assessment</div>
                 <div className="text-xs text-gray-500 mt-1">Analyze portfolio risks</div>
@@ -279,7 +286,7 @@ Feel free to upload documents or ask specific questions about your investments!`
               
               <button
                 onClick={() => setCurrentMessage('Run market stress test scenarios')}
-                className="w-full p-3 text-left border rounded-lg hover:bg-gray-50 transition-colors"
+                className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <div className="text-sm font-medium">🔄 Stress Testing</div>
                 <div className="text-xs text-gray-500 mt-1">Test market scenarios</div>
@@ -287,7 +294,7 @@ Feel free to upload documents or ask specific questions about your investments!`
               
               <button
                 onClick={() => setCurrentMessage('Show retirement planning projections')}
-                className="w-full p-3 text-left border rounded-lg hover:bg-gray-50 transition-colors"
+                className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <div className="text-sm font-medium">🎯 Retirement Planning</div>
                 <div className="text-xs text-gray-500 mt-1">Long-term projections</div>
@@ -320,9 +327,9 @@ Feel free to upload documents or ask specific questions about your investments!`
           </div>
         </div>
 
-        {/* Chat Interface */}
-        <div className="lg:col-span-3">
-          <div className="bg-white rounded-xl shadow-md border overflow-hidden">
+          {/* Chat Interface */}
+          <div className="lg:col-span-3">
+            <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
             {/* Chat Header */}
             <div className="bg-gray-50 px-6 py-4 border-b">
               <div className="flex items-center gap-3">
@@ -581,6 +588,7 @@ Feel free to upload documents or ask specific questions about your investments!`
           onClose={() => removeToast(toast.id)}
         />
       ))}
+      </div>
     </div>
   );
 }

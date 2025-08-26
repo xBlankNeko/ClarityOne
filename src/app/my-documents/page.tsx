@@ -217,10 +217,15 @@ export default function MyDocuments() {
   };
 
   return (
-    <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">My Documents</h1>
-      
-      <div className="bg-white p-6 rounded-xl shadow-md border">
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">My Documents</h1>
+          <p className="text-gray-600">Manage and organize your financial documents</p>
+        </div>
+        
+        <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
         {/* Header with actions */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
           <h2 className="text-xl font-semibold">Document Library</h2>
@@ -326,7 +331,7 @@ export default function MyDocuments() {
               <div 
                 key={document.id}
                 className={`flex items-center justify-between p-4 border rounded-lg transition-all cursor-pointer ${
-                  isSelected ? 'bg-blue-50 border-blue-300' : 'hover:bg-gray-50 border-gray-200'
+                  isSelected ? 'bg-blue-50 border-blue-300' : 'hover:bg-gray-50 border-gray-100'
                 }`}
               >
                 <div className="flex items-center space-x-4">
@@ -516,6 +521,7 @@ export default function MyDocuments() {
           onClose={() => removeToast(toast.id)}
         />
       ))}
+      </div>
     </div>
   );
 }

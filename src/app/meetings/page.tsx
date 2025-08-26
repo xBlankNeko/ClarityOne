@@ -138,12 +138,17 @@ export default function Meetings() {
   const completedMeetings = meetings.filter(m => m.status === 'completed');
 
   return (
-    <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">Meetings</h1>
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Meetings</h1>
+          <p className="text-gray-600">Manage your appointments and meeting schedules</p>
+        </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         {/* Upcoming Meetings */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-md border">
+        <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-md border border-gray-100">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-xl font-semibold">Upcoming Meetings</h2>
             <div className="flex items-center gap-3">
@@ -238,7 +243,7 @@ export default function Meetings() {
                       e.stopPropagation();
                       setShowAttachModal(meeting.id);
                     }}
-                    className="ml-4 px-3 py-1 bg-white border rounded-lg hover:bg-gray-50 text-sm"
+                    className="ml-4 px-3 py-1 bg-white border border-gray-100 rounded-lg hover:bg-gray-50 text-sm"
                   >
                     📎 Attach
                   </button>
@@ -249,24 +254,24 @@ export default function Meetings() {
         </div>
 
         {/* Meeting Tools */}
-        <div className="bg-white p-6 rounded-xl shadow-md border">
+        <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
           <h2 className="text-xl font-semibold mb-4">Meeting Tools</h2>
           <div className="space-y-3">
-            <button className="w-full p-3 text-left border rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3">
+            <button className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3">
               <span className="text-xl">📅</span>
               <span>Schedule New Meeting</span>
             </button>
-            <button className="w-full p-3 text-left border rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3">
+            <button className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3">
               <span className="text-xl">🎥</span>
               <span>Join Meeting</span>
             </button>
-            <button className="w-full p-3 text-left border rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3">
+            <button className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3">
               <span className="text-xl">📜</span>
               <span>Meeting History</span>
             </button>
             <button 
               onClick={() => setShowCalendarModal(true)}
-              className="w-full p-3 text-left border rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3"
+              className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3"
             >
               <span className="text-xl">🔗</span>
               <span>Sync Calendar</span>
@@ -276,7 +281,7 @@ export default function Meetings() {
       </div>
 
       {/* Completed Meetings */}
-      <div className="bg-white p-6 rounded-xl shadow-md border">
+      <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
         <h2 className="text-xl font-semibold mb-4">Recent Completed Meetings</h2>
         <div className="space-y-3">
           {completedMeetings.map((meeting) => (
@@ -352,7 +357,7 @@ export default function Meetings() {
               <h4 className="font-semibold mb-3">Participants</h4>
               <div className="space-y-2">
                 {selectedMeeting.participants.map((participant, idx) => (
-                  <div key={idx} className="flex items-center gap-3 p-3 border rounded-lg">
+                  <div key={idx} className="flex items-center gap-3 p-3 border border-gray-100 rounded-lg">
                     <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-lg">
                       {participant.avatar}
                     </div>
@@ -381,7 +386,7 @@ export default function Meetings() {
                 <h4 className="font-semibold mb-3">Attachments</h4>
                 <div className="space-y-2">
                   {selectedMeeting.attachments.map((attachment) => (
-                    <div key={attachment.id} className="flex items-center justify-between p-3 border rounded-lg">
+                    <div key={attachment.id} className="flex items-center justify-between p-3 border border-gray-100 rounded-lg">
                       <div className="flex items-center gap-3">
                         <span className="text-xl">📄</span>
                         <div>
@@ -512,6 +517,7 @@ export default function Meetings() {
           onClose={() => removeToast(toast.id)}
         />
       ))}
+      </div>
     </div>
   );
 }

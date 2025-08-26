@@ -1,28 +1,32 @@
 import type { Metadata } from "next";
+import OpportunityRadar from "@/components/OpportunityRadar";
+import PortfolioHealthScore from "@/components/PortfolioHealthScore";
+import PortfolioWatch from "@/components/PortfolioWatch";
 
 export const metadata: Metadata = {
   title: "Insights - ClarityOne",
-  description: "Data insights and analytics",
+  description: "Wealth management insights and portfolio analytics",
 };
 
 export default function Insights() {
   return (
-    <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">Insights</h1>
-      <div className="bg-white p-6 rounded-lg shadow-md border">
-        <h2 className="text-xl font-semibold mb-4">Analytics Dashboard</h2>
-        <p className="text-gray-600 mb-4">
-          Get comprehensive insights into your data with advanced analytics and reporting tools.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 bg-gray-50 rounded">
-            <h3 className="font-medium">Performance Metrics</h3>
-            <p className="text-sm text-gray-500">Track key performance indicators</p>
-          </div>
-          <div className="p-4 bg-gray-50 rounded">
-            <h3 className="font-medium">Trend Analysis</h3>
-            <p className="text-sm text-gray-500">Identify patterns and trends</p>
-          </div>
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Insights</h1>
+          <p className="text-gray-600">AI-powered portfolio insights and investment opportunities</p>
+        </div>
+
+        {/* Opportunity Radar Section */}
+        <div className="mb-8">
+          <OpportunityRadar />
+        </div>
+
+        {/* Portfolio Health Score and Watch Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <PortfolioHealthScore />
+          <PortfolioWatch />
         </div>
       </div>
     </div>

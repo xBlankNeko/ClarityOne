@@ -15,6 +15,10 @@ const Sidebar = () => {
     { href: '/my-documents', label: 'My Documents', icon: '/icons/mydocument.svg' },
   ];
 
+  // Helper: always apply white filter to icons
+  const whiteIconFilter = 'brightness(0) saturate(100%) invert(100%)';
+
+
   return (
     <aside className="fixed left-0 top-0 h-full w-64 text-white flex flex-col" style={{backgroundColor: '#11102B'}}>
       {/* Brand/Logo */}
@@ -56,7 +60,7 @@ const Sidebar = () => {
                   alt={`${item.label} icon`} 
                   width={20} 
                   height={20}
-                  className={pathname === item.href ? 'brightness-0 saturate-100' : 'brightness-0 saturate-100 opacity-70'}
+                  className={pathname === item.href ? 'brightness-0 saturate-100' : 'brightness(0) saturate(100%) invert(100%)'}
                   style={pathname === item.href ? {filter: 'brightness(0) saturate(100%) invert(74%) sepia(96%) saturate(460%) hue-rotate(359deg) brightness(102%) contrast(97%)'} : {}}
                 />
                 {item.label}

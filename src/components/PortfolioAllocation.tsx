@@ -104,17 +104,18 @@ export default function PortfolioAllocation() {
     }
   };
 
+
+  const getRandomColor = (index: number) => {
+    const colors = ['#60a5fa', '#34d399', '#fbbf24', '#a78bfa', '#f87171', '#fb7185', '#4ade80', '#38bdf8'];
+    return colors[index % colors.length];
+  };
+
   const displayData = selectedCategory 
     ? allocationData.find(item => item.name === selectedCategory)?.breakdown?.map((item, index) => ({
         ...item,
         color: getRandomColor(index)
       })) || []
     : allocationData;
-
-  const getRandomColor = (index: number) => {
-    const colors = ['#60a5fa', '#34d399', '#fbbf24', '#a78bfa', '#f87171', '#fb7185', '#4ade80', '#38bdf8'];
-    return colors[index % colors.length];
-  };
 
   return (
     <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">

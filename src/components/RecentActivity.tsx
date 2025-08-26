@@ -149,7 +149,7 @@ export default function RecentActivity() {
             {filteredActivities.map((activity) => (
               <tr key={activity.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
                 <td className="py-3 px-2 text-sm text-gray-600">
-                  {new Date(activity.date).toLocaleDateString()}
+                  {new Date(activity.date).toISOString().slice(0, 10)}
                 </td>
                 <td className="py-3 px-2">
                   <span className="inline-block px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-medium">

@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import Modal from '@/components/ui/Modal';
 import Toast from '@/components/ui/Toast';
 import { useToast } from '@/hooks/useToast';
+import { generatePortfolioContext } from '@/utils/portfolioCustomization';
 
 interface ChatMessage {
   id: string;
@@ -87,8 +88,13 @@ export default function Simulator() {
   };
 
   const generateAIResponse = (message: string, files: UploadedFile[]): string => {
+    // Get portfolio customization context
+    const portfolioContext = generatePortfolioContext();
+    
     if (files.length > 0) {
-      return `Thank you for uploading ${files.length} file(s). I've analyzed the documents and here's my assessment:
+      return `Thank you for uploading ${files.length} file(s). I've analyzed the documents based on your profile:
+
+${portfolioContext}
 
 📊 **Portfolio Analysis:**
 - Current allocation shows 60% equity, 30% bonds, 10% alternatives
@@ -110,7 +116,9 @@ Would you like me to run a specific simulation scenario based on this analysis?`
 
     const lowerMessage = message.toLowerCase();
     if (lowerMessage.includes('portfolio') || lowerMessage.includes('allocation')) {
-      return `Based on your current portfolio configuration, I recommend the following allocation strategy:
+      return `${portfolioContext}
+
+Based on your profile and current portfolio configuration, I recommend the following allocation strategy:
 
 🎯 **Optimal Allocation:**
 - Equities: 65% (Currently 60%)
@@ -126,7 +134,9 @@ Would you like me to run a stress test or scenario analysis?`;
     }
 
     if (lowerMessage.includes('risk') || lowerMessage.includes('assessment')) {
-      return `📊 **Risk Assessment Results:**
+      return `${portfolioContext}
+
+📊 **Risk Assessment Results:**
 
 🔴 **High Risk Factors:**
 - Market concentration in tech sector (25%)
@@ -146,7 +156,9 @@ Recommendations: Consider diversification adjustments and hedging strategies.`;
     }
 
     if (lowerMessage.includes('simulation') || lowerMessage.includes('scenario')) {
-      return `🎯 **Scenario Simulation Results:**
+      return `${portfolioContext}
+
+🎯 **Scenario Simulation Results:**
 
 **Bull Market Scenario (+20% equities):**
 - Portfolio Return: +16.8%
@@ -163,7 +175,9 @@ Recommendations: Consider diversification adjustments and hedging strategies.`;
 Would you like me to test additional scenarios or adjust parameters?`;
     }
 
-    return `I understand you're asking about "${message}". Based on current market conditions and your portfolio profile, I can help you with:
+    return `${portfolioContext}
+
+I understand you're asking about "${message}". Based on current market conditions and your portfolio profile, I can help you with:
 
 🔍 **Available Analysis:**
 - Portfolio optimization and rebalancing

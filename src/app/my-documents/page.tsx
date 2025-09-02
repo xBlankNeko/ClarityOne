@@ -4,7 +4,6 @@ import { useState, useMemo } from 'react';
 import Modal from '@/components/ui/Modal';
 import Toast from '@/components/ui/Toast';
 import { useToast } from '@/hooks/useToast';
-import { useUserProfile } from '@/hooks/useUserProfile';
 
 interface Document {
   id: string;
@@ -34,7 +33,6 @@ const getFileIcon = (type: string) => {
 };
 
 export default function MyDocuments() {
-  const { currentProfile, isClient } = useUserProfile();
   const { toasts, removeToast, showSuccess, showWarning } = useToast();
   const [selectedDocuments, setSelectedDocuments] = useState<Set<string>>(new Set());
   const [sortField, setSortField] = useState<SortField>('date');
@@ -223,17 +221,7 @@ export default function MyDocuments() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center justify-between mb-2">
-            <h1 className="text-3xl font-bold text-gray-900">My Documents</h1>
-            {isClient && (
-              <div className="flex items-center text-blue-600 bg-blue-50 px-3 py-1 rounded-lg">
-                <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                <span className="text-sm font-medium">{currentProfile.name}</span>
-              </div>
-            )}
-          </div>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">My Documents</h1>
           <p className="text-gray-600">Manage and organize your financial documents</p>
         </div>
         

@@ -10,10 +10,8 @@ import {
   getAssetClassLabel,
   getInvestmentGoalLabel
 } from '@/utils/portfolioCustomization';
-import { useUserProfile } from '@/hooks/useUserProfile';
 
 export default function Settings() {
-  const { currentProfile, allProfiles, switchProfile, isClient } = useUserProfile();
   const [portfolioCustomization, setPortfolioCustomization] = useState<PortfolioCustomization>({
     portfolioSize: '',
     riskProfile: '',
@@ -90,64 +88,6 @@ export default function Settings() {
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Profile Settings</h1>
           <p className="text-gray-600">Customize your portfolio preferences and investment profile</p>
         </div>
-
-        {/* User Profile Selection Section */}
-        {isClient && (
-          <div className="bg-white rounded-xl shadow-md border border-gray-100 p-6 mb-6">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold text-gray-900">User Profile</h3>
-              <div className="flex items-center text-green-600">
-                <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                <span className="text-sm font-medium">Active: {currentProfile.name}</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {allProfiles.map((profile) => (
-                <div
-                  key={profile.id}
-                  onClick={() => switchProfile(profile.id)}
-                  className={`p-4 border-2 rounded-lg cursor-pointer transition-all duration-200 ${
-                    profile.isActive
-                      ? 'border-blue-500 bg-blue-50 shadow-md'
-                      : 'border-gray-200 bg-white hover:border-blue-300 hover:bg-blue-25'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold ${
-                        profile.isActive ? 'bg-blue-500' : 'bg-gray-400'
-                      }`}>
-                        {profile.name.split(' ')[1]}
-                      </div>
-                      <div className="ml-3">
-                        <h4 className="font-medium text-gray-900">{profile.name}</h4>
-                        <p className="text-sm text-gray-500">
-                          {profile.isActive ? 'Currently active' : 'Click to activate'}
-                        </p>
-                      </div>
-                    </div>
-                    {profile.isActive && (
-                      <div className="text-blue-500">
-                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-4 p-3 bg-gray-50 border border-gray-200 rounded-lg">
-              <p className="text-sm text-gray-600">
-                <strong>Current Profile:</strong> {currentProfile.name} - Portfolio settings below are specific to this profile.
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* Portfolio Customization Section */}
         <div className="bg-white rounded-xl shadow-md border border-gray-100 p-6">

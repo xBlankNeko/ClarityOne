@@ -348,7 +348,7 @@ Feel free to upload documents or ask specific questions about your investments!`
         <div className="mb-8">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">💼 AI Wealth Manager</h1>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">Simulator</h1>
               <p className="text-gray-600">Personalized investment recommendations and portfolio guidance for <strong>{currentProfile.name}</strong></p>
             </div>
             <div className="flex gap-3">
@@ -474,11 +474,11 @@ Feel free to upload documents or ask specific questions about your investments!`
             {/* Chat Header */}
             <div className="bg-gray-50 px-6 py-4 border-b">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
-                  💼
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold">
+                  <img src="/icons/logo.svg" alt="Logo" className="w-23 h-23" />
                 </div>
                 <div>
-                  <h3 className="font-semibold">AI Wealth Manager</h3>
+                  <h3 className="font-semibold">ClarityOne</h3>
                   <p className="text-sm text-gray-600">
                     {isTyping ? 'Analyzing your profile...' : `Advising ${currentProfile.name} • Ready to help`}
                   </p>

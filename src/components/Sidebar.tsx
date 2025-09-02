@@ -16,7 +16,7 @@ const Sidebar = () => {
     { href: '/simulator', label: 'Simulator', icon: '/icons/simulator.svg' },
     { href: '/meetings', label: 'Meetings', icon: '/icons/meeting.svg' },
     { href: '/my-documents', label: 'My Documents', icon: '/icons/mydocument.svg' },
-    { href: '/setting', label: 'Settings', icon: '/icons/setting.svg' },
+    { href: '/clientprofiles', label: 'Client Profiles', icon: '/icons/clients.svg' },
     { href: '/logout', label: 'Logout', icon: '/icons/logout.svg' },
   ];
 
@@ -31,11 +31,13 @@ const Sidebar = () => {
       {/* Brand/Logo */}
       <div className="p-6 border-b border-gray-700 flex items-center gap-3">
         {/* Simple logo SVG */}
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" className="text-white" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="16" cy="16" r="16" fill="#2563EB"/>
-          <path d="M10 16L16 10L22 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M16 22V10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
+        <Image
+          src="/icons/logo.svg"
+          alt="ClarityOne Logo"
+          width={50}
+          height={50}
+          className="text-white"
+        />
         <Link href="/dashboard" className="text-xl font-bold">
           ClarityOne
         </Link>
@@ -43,10 +45,7 @@ const Sidebar = () => {
       {/* Profile Section */}
       <div className="p-4">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-10 h-10 flex items-center justify-center bg-white text-gray-800 rounded-full font-bold text-lg">
-            {getInitials(currentProfile.name)}
-          </div>
-          <span className="font-semibold text-white text-base">{currentProfile.name}</span>
+          <span className="font-semibold text-white text-base">Profiles</span>
         </div>
         <select
           value={currentProfile.id}
@@ -55,7 +54,7 @@ const Sidebar = () => {
         >
           {PREDEFINED_PROFILES.map((profile) => (
             <option key={profile.id} value={profile.id} className="bg-gray-700 text-white">
-              {profile.name} - {profile.money}
+              {profile.name}
             </option>
           ))}
         </select>

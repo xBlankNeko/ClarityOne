@@ -13,7 +13,7 @@ export interface Profile {
 export const PREDEFINED_PROFILES: Profile[] = [
   {
     id: 'profile1',
-    name: 'James',
+    name: 'James Lim',
     money: '$1,200,000',
     risk: 'Conservative',
     assetClasses: ['Stocks', 'Bonds'],
@@ -21,7 +21,7 @@ export const PREDEFINED_PROFILES: Profile[] = [
   },
   {
     id: 'profile2', 
-    name: 'Amelia',
+    name: 'Amelia Johnson',
     money: '$2,800,000',
     risk: 'Balanced',
     assetClasses: ['Stocks', 'Real Estate', 'Crypto'],
@@ -29,7 +29,7 @@ export const PREDEFINED_PROFILES: Profile[] = [
   },
   {
     id: 'profile3',
-    name: 'Alicia', 
+    name: 'Alicia Smith',
     money: '$4,600,000',
     risk: 'Aggressive',
     assetClasses: ['Stocks', 'Crypto', 'Other'],

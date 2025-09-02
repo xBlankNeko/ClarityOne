@@ -166,7 +166,7 @@ export default function Meetings() {
               </div>
             </div>
             <Link 
-              href="/setting"
+              href="/clientprofiles"
               className="text-blue-600 hover:text-blue-800 text-sm font-medium"
             >
               Switch Profile →

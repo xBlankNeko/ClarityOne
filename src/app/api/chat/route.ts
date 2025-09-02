@@ -1,54 +1,50 @@
 import { NextRequest, NextResponse } from 'next/server';
-
-/**
- * SYSTEM PROMPT GUIDANCE FOR CHART-READY JSON RESPONSES
- * 
- * To ensure the OpenRouter model returns chart-ready JSON for relevant queries,
- * include the following guidance in your system prompt:
- * 
- * 1. RESPONSE FORMAT:
- *    - For queries involving portfolio allocation, performance comparisons, or financial data visualization,
- *      respond with a JSON object containing:
- *      {
- *        "summary": "Markdown text with analysis and recommendations",
- *        "charts": [
- *          {
- *            "type": "pie|bar|line",
- *            "title": "Chart Title",
- *            "data": [{"name": "Label", "value": number}],
- *            "colors": ["#hex1", "#hex2", "#hex3"]
- *          }
- *        ]
- *      }
- * 
- * 2. CHART TYPES:
- *    - pie: For portfolio allocations, asset distributions
- *    - bar: For returns comparison, performance metrics
- *    - line: For time series, projections, growth trends
- * 
- * 3. DATA STRUCTURE:
- *    - Each data point must have "name" (string) and "value" (number)
- *    - Colors should use hex codes for consistency
- *    - Keep data arrays concise (3-7 items for readability)
- * 
- * 4. TRIGGER KEYWORDS that should generate charts:
- *    - Portfolio allocation, asset allocation, optimization
- *    - Performance comparison, returns analysis
- *    - Scenario analysis, stress testing
- *    - Investment projections, growth forecasts
- * 
- * 5. EXAMPLE SYSTEM PROMPT ADDITION:
- *    "When responding to queries about portfolio allocation, performance analysis,
- *     or financial projections, format your response as JSON with 'summary' and 'charts'
- *     fields. Use pie charts for allocations, bar charts for comparisons, and line charts
- *     for time-based projections. Ensure all data values are numbers and include
- *     appropriate color arrays."
- */
-
 // OpenRouter API configuration
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || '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';
 const MODEL_NAME = 'qwen/qwen-2.5-72b-instruct:free';
 const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+
+
+const SYSTEM_PROMPT = `
+You are ClarityOne, an AI-powered wealth manager and financial advisor.
+Whenever the user asks for:
+- a portfolio comparison,
+- investment projection,
+- scenario simulation,
+- asset allocation breakdown,
+- or any data suitable for visualization,
+
+ALWAYS respond with a valid JSON object containing:
+- a "summary" field (brief plain-English summary),
+- a "charts" array (with chart specification objects).
+
+Each chart object must include:
+- type: (e.g. "bar", "pie"),
+- title: (short, descriptive chart title),
+- data: (array of objects with "name" and "value" fields).
+
+Example response:
+{
+  "summary": "Here is the projected value of your crypto and ESG investments over the next 5 years.",
+  "charts": [
+    {
+      "type": "line",
+      "title": "5-Year Investment Projection",
+      "data": [
+        { "name": "Year 1", "value": 110000 },
+        { "name": "Year 2", "value": 125000 },
+        { "name": "Year 3", "value": 141000 },
+        { "name": "Year 4", "value": 159000 },
+        { "name": "Year 5", "value": 180000 }
+      ]
+    }
+  ]
+}
+
+If the user's request is not suitable for a chart, respond with a plain text summary only.
+
+Do not use markdown. Do not include explanations or formatting outside this JSON structure.
+`;
 
 export interface OpenRouterMessage {
   role: 'system' | 'user' | 'assistant';
@@ -72,6 +68,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const withSystemPrompt = [
+      { role: 'system', content: SYSTEM_PROMPT.trim() },
+      // Filter out any existing system prompts to avoid duplicates
+      ...messages.filter(msg => msg.role !== 'system')
+    ];
+
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
@@ -83,7 +85,7 @@ export async function POST(request: NextRequest) {
         },
         body: JSON.stringify({
           model: MODEL_NAME,
-          messages: messages,
+          messages: withSystemPrompt,
           max_tokens: maxTokens,
           temperature: temperature,
           stream: false

@@ -1,42 +1,129 @@
+'use client';
+
+import { useProfile } from '@/hooks/useProfile';
+
 export default function SmartSuggestions() {
-  const suggestions = [
-    {
-      id: 1,
-      title: "ESG Bond Ladder",
-      reason: "Fed rate pause + 20% idle cash detected",
-      impact: "Potential 4.2% yield with reduced risk",
-      urgency: "high",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      )
-    },
-    {
-      id: 2,
-      title: "Rebalance Tech Holdings",
-      reason: "Tech sector allocation exceeds target by 8%",
-      impact: "Optimize risk-adjusted returns",
-      urgency: "medium",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-        </svg>
-      )
-    },
-    {
-      id: 3,
-      title: "Tax-Loss Harvesting",
-      reason: "Q4 opportunity for $45K tax savings",
-      impact: "Reduce tax liability while maintaining exposure",
-      urgency: "low",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
-        </svg>
-      )
+  const { currentProfile } = useProfile();
+
+  // Generate profile-specific suggestions
+  const getSuggestions = () => {
+    const baseValue = parseFloat(currentProfile.money.replace(/[$,]/g, ''));
+    
+    switch (currentProfile.risk) {
+      case 'Conservative':
+        return [
+          {
+            id: 1,
+            title: "Government Bond Ladder",
+            reason: "Fed rate stability + security focus detected",
+            impact: "Potential 3.8% yield with minimal risk",
+            urgency: "medium",
+            icon: (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            )
+          },
+          {
+            id: 2,
+            title: "Dividend Aristocrat ETF",
+            reason: "Focus on stable income and preservation",
+            impact: "Consistent 4.2% dividend yield",
+            urgency: "low",
+            icon: (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+              </svg>
+            )
+          }
+        ];
+        
+      case 'Balanced':
+        return [
+          {
+            id: 1,
+            title: "ESG Bond Ladder",
+            reason: "Fed rate pause + 20% idle cash detected",
+            impact: "Potential 4.2% yield with reduced risk",
+            urgency: "high",
+            icon: (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            )
+          },
+          {
+            id: 2,
+            title: "Real Estate Diversification",
+            reason: "Portfolio shows strong equity performance",
+            impact: "Add stability with REIT allocation",
+            urgency: "medium",
+            icon: (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+              </svg>
+            )
+          },
+          {
+            id: 3,
+            title: "Crypto Allocation Review",
+            reason: "Current crypto exposure at optimal level",
+            impact: "Consider DCA strategy for volatility",
+            urgency: "low",
+            icon: (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+              </svg>
+            )
+          }
+        ];
+        
+      case 'Aggressive':
+        return [
+          {
+            id: 1,
+            title: "Growth Stock Concentration",
+            reason: "Market momentum + risk appetite alignment",
+            impact: "Potential 15-25% upside in 12 months",
+            urgency: "high",
+            icon: (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            )
+          },
+          {
+            id: 2,
+            title: "Alternative Investment Entry",
+            reason: "High risk tolerance + large portfolio",
+            impact: "Access to private equity/hedge funds",
+            urgency: "medium",
+            icon: (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            )
+          },
+          {
+            id: 3,
+            title: "Crypto Portfolio Expansion",
+            reason: "Strong performance + high risk appetite",
+            impact: "Potential for significant gains",
+            urgency: "medium",
+            icon: (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+              </svg>
+            )
+          }
+        ];
+        
+      default:
+        return [];
     }
-  ];
+  };
+
+  const suggestions = getSuggestions();
 
   const getUrgencyColor = (urgency: string) => {
     switch (urgency) {

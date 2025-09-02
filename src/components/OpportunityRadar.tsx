@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useProfile } from '@/hooks/useProfile';
 
 interface OpportunityData {
   id: number;
@@ -30,84 +31,229 @@ interface OpportunityData {
 
 export default function OpportunityRadar() {
   const [expandedCard, setExpandedCard] = useState<number | null>(null);
+  const { currentProfile } = useProfile();
 
-  const opportunities: OpportunityData[] = [
-    {
-      id: 1,
-      title: "ESG Bond Ladder",
-      yield: "4.2%",
-      userMatch: 92,
-      marketContext: "Fed rate pause creates favorable conditions",
-      timing: "Next 30 days",
-      impact: {
-        value: "Reduced portfolio risk by 15%",
-        level: 'high'
-      },
-      risk: {
-        level: 'low',
-        description: "Low credit risk with government backing"
-      },
-      esgExposure: 85,
-      personalFit: "Improves diversification by +2 sectors",
-      badge: 'trending',
-      details: {
-        description: "A structured bond ladder focusing on ESG-compliant securities with staggered maturity dates.",
-        investmentAmount: "$500K - $2M",
-        timeline: "6 months to 5 years",
-        expectedReturn: "4.2% - 5.1% annually"
-      }
-    },
-    {
-      id: 2,
-      title: "Tech Growth ETF Rebalancing",
-      yield: "7.8%",
-      userMatch: 78,
-      marketContext: "AI sector momentum continues",
-      timing: "Next 14 days",
-      impact: {
-        value: "Potential 12% upside in 12 months",
-        level: 'high'
-      },
-      risk: {
-        level: 'medium',
-        description: "Moderate volatility with sector concentration"
-      },
-      esgExposure: 45,
-      personalFit: "Reduces overweight in traditional tech",
-      badge: 'new',
-      details: {
-        description: "Rebalance technology holdings to capture emerging AI and clean tech opportunities.",
-        investmentAmount: "$250K - $1M",
-        timeline: "3-6 months",
-        expectedReturn: "7.8% - 12.5% projected"
-      }
-    },
-    {
-      id: 3,
-      title: "Infrastructure Debt Fund",
-      yield: "5.6%",
-      userMatch: 85,
-      marketContext: "Government infrastructure spending increase",
-      timing: "Next 45 days",
-      impact: {
-        value: "Stable income with inflation protection",
-        level: 'medium'
-      },
-      risk: {
-        level: 'low',
-        description: "Government-backed infrastructure projects"
-      },
-      esgExposure: 78,
-      personalFit: "Adds defensive allocation to portfolio",
-      badge: null,
-      details: {
-        description: "Direct lending to infrastructure projects with government backing and ESG compliance.",
-        investmentAmount: "$750K - $3M",
-        timeline: "5-10 years",
-        expectedReturn: "5.6% - 6.8% annually"
-      }
+  // Generate profile-specific opportunities
+  const getOpportunities = (): OpportunityData[] => {
+    switch (currentProfile.risk) {
+      case 'Conservative':
+        return [
+          {
+            id: 1,
+            title: "Government Bond Ladder",
+            yield: "3.8%",
+            userMatch: 95,
+            marketContext: "Fed rate stability creates safe opportunities",
+            timing: "Next 45 days",
+            impact: {
+              value: "Ultra-low risk with steady returns",
+              level: 'medium'
+            },
+            risk: {
+              level: 'low',
+              description: "Government-backed securities"
+            },
+            esgExposure: 75,
+            personalFit: "Perfect for preservation strategy",
+            badge: 'trending',
+            details: {
+              description: "A conservative bond ladder focusing on government securities with guaranteed returns.",
+              investmentAmount: "$200K - $800K",
+              timeline: "1-5 years",
+              expectedReturn: "3.8% - 4.2% annually"
+            }
+          },
+          {
+            id: 2,
+            title: "Dividend Aristocrat ETF",
+            yield: "4.2%",
+            userMatch: 88,
+            marketContext: "Stable companies with 25+ years of dividend growth",
+            timing: "Next 30 days",
+            impact: {
+              value: "Consistent income stream",
+              level: 'medium'
+            },
+            risk: {
+              level: 'low',
+              description: "Blue-chip dividend-paying stocks"
+            },
+            esgExposure: 60,
+            personalFit: "Aligns with income preservation goals",
+            badge: null,
+            details: {
+              description: "Invest in companies with long track records of dividend growth and stability.",
+              investmentAmount: "$300K - $600K",
+              timeline: "Long-term hold",
+              expectedReturn: "4.2% - 5.0% dividend yield"
+            }
+          }
+        ];
+        
+      case 'Balanced':
+        return [
+          {
+            id: 1,
+            title: "ESG Bond Ladder",
+            yield: "4.2%",
+            userMatch: 92,
+            marketContext: "Fed rate pause creates favorable conditions",
+            timing: "Next 30 days",
+            impact: {
+              value: "Reduced portfolio risk by 15%",
+              level: 'high'
+            },
+            risk: {
+              level: 'low',
+              description: "Low credit risk with ESG compliance"
+            },
+            esgExposure: 85,
+            personalFit: "Improves diversification by +2 sectors",
+            badge: 'trending',
+            details: {
+              description: "A structured bond ladder focusing on ESG-compliant securities with staggered maturity dates.",
+              investmentAmount: "$500K - $1.5M",
+              timeline: "6 months to 5 years",
+              expectedReturn: "4.2% - 5.1% annually"
+            }
+          },
+          {
+            id: 2,
+            title: "Real Estate Diversification",
+            yield: "6.8%",
+            userMatch: 85,
+            marketContext: "Commercial real estate showing recovery",
+            timing: "Next 14 days",
+            impact: {
+              value: "Portfolio diversification into hard assets",
+              level: 'high'
+            },
+            risk: {
+              level: 'medium',
+              description: "Real estate market volatility"
+            },
+            esgExposure: 70,
+            personalFit: "Balances growth with stability",
+            badge: 'new',
+            details: {
+              description: "Diversify into real estate through REITs and direct property investment.",
+              investmentAmount: "$400K - $1.2M",
+              timeline: "3-7 years",
+              expectedReturn: "6.8% - 8.5% projected"
+            }
+          },
+          {
+            id: 3,
+            title: "Crypto Allocation Strategy",
+            yield: "12.5%",
+            userMatch: 78,
+            marketContext: "Crypto market showing institutional adoption",
+            timing: "Next 60 days",
+            impact: {
+              value: "High growth potential with managed risk",
+              level: 'medium'
+            },
+            risk: {
+              level: 'medium',
+              description: "Cryptocurrency volatility"
+            },
+            esgExposure: 40,
+            personalFit: "Small allocation for growth exposure",
+            badge: null,
+            details: {
+              description: "Strategic crypto allocation with focus on established coins and DeFi protocols.",
+              investmentAmount: "$100K - $400K",
+              timeline: "1-3 years",
+              expectedReturn: "12.5% - 25% projected (high volatility)"
+            }
+          }
+        ];
+        
+      case 'Aggressive':
+        return [
+          {
+            id: 1,
+            title: "Growth Stock Concentration",
+            yield: "18.5%",
+            userMatch: 96,
+            marketContext: "AI and tech innovation driving growth",
+            timing: "Next 14 days",
+            impact: {
+              value: "Potential 25-40% upside in 18 months",
+              level: 'high'
+            },
+            risk: {
+              level: 'high',
+              description: "High volatility and concentration risk"
+            },
+            esgExposure: 55,
+            personalFit: "Perfect for aggressive growth strategy",
+            badge: 'trending',
+            details: {
+              description: "Concentrated positions in high-growth technology and innovation companies.",
+              investmentAmount: "$800K - $2M",
+              timeline: "1-3 years",
+              expectedReturn: "18.5% - 35% projected"
+            }
+          },
+          {
+            id: 2,
+            title: "Alternative Investment Fund",
+            yield: "22.8%",
+            userMatch: 89,
+            marketContext: "Private markets offering premium returns",
+            timing: "Next 30 days",
+            impact: {
+              value: "Access to exclusive investment opportunities",
+              level: 'high'
+            },
+            risk: {
+              level: 'high',
+              description: "Illiquidity and high minimum investment"
+            },
+            esgExposure: 35,
+            personalFit: "Leverages high risk tolerance",
+            badge: 'new',
+            details: {
+              description: "Private equity and hedge fund opportunities with institutional-grade returns.",
+              investmentAmount: "$1M - $3M",
+              timeline: "5-10 years",
+              expectedReturn: "22.8% - 30% annually"
+            }
+          },
+          {
+            id: 3,
+            title: "Crypto Portfolio Expansion",
+            yield: "35.2%",
+            userMatch: 92,
+            marketContext: "DeFi protocols and next-gen blockchain adoption",
+            timing: "Next 45 days",
+            impact: {
+              value: "Exponential growth potential",
+              level: 'high'
+            },
+            risk: {
+              level: 'high',
+              description: "Extreme volatility and regulatory risk"
+            },
+            esgExposure: 25,
+            personalFit: "Matches aggressive risk appetite",
+            badge: 'trending',
+            details: {
+              description: "Advanced cryptocurrency strategies including DeFi, staking, and emerging protocols.",
+              investmentAmount: "$500K - $1.5M",
+              timeline: "6 months to 3 years",
+              expectedReturn: "35.2% - 80% projected (extreme volatility)"
+            }
+          }
+        ];
+        
+      default:
+        return [];
     }
-  ];
+  };
+
+  const opportunities = getOpportunities();
 
   const getRiskColor = (level: string) => {
     switch (level) {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useProfile } from '@/hooks/useProfile';
 
 interface ActivityItem {
   id: number;
@@ -18,49 +19,127 @@ interface ActivityItem {
 export default function RecentActivity() {
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<string>('all');
+  const { currentProfile } = useProfile();
 
-  const activities: ActivityItem[] = [
-    {
-      id: 1,
-      date: '2024-01-15',
-      category: 'Trade',
-      description: 'Purchased MSFT shares',
-      impact: { amount: 25000, percentage: 2.4, type: 'positive' },
-      status: 'completed'
-    },
-    {
-      id: 2,
-      date: '2024-01-14',
-      category: 'Dividend',
-      description: 'AAPL quarterly dividend',
-      impact: { amount: 3500, percentage: 0.35, type: 'positive' },
-      status: 'completed'
-    },
-    {
-      id: 3,
-      date: '2024-01-13',
-      category: 'Rebalance',
-      description: 'Portfolio rebalancing',
-      impact: { amount: -12000, percentage: -1.2, type: 'negative' },
-      status: 'pending'
-    },
-    {
-      id: 4,
-      date: '2024-01-12',
-      category: 'Trade',
-      description: 'Sold TSLA positions',
-      impact: { amount: 45000, percentage: 4.2, type: 'positive' },
-      status: 'completed'
-    },
-    {
-      id: 5,
-      date: '2024-01-11',
-      category: 'Fee',
-      description: 'Management fee',
-      impact: { amount: -1200, percentage: -0.12, type: 'negative' },
-      status: 'completed'
+  // Generate profile-specific recent activity data
+  const getActivities = (): ActivityItem[] => {
+    const baseValue = parseFloat(currentProfile.money.replace(/[$,]/g, ''));
+    
+    switch (currentProfile.risk) {
+      case 'Conservative':
+        return [
+          {
+            id: 1,
+            date: '2024-01-15',
+            category: 'Dividend',
+            description: 'Received dividend from dividend aristocrat ETF',
+            impact: { amount: Math.round(baseValue * 0.008), percentage: 0.8, type: 'positive' },
+            status: 'completed'
+          },
+          {
+            id: 2,
+            date: '2024-01-14',
+            category: 'Trade',
+            description: 'Purchased government bonds',
+            impact: { amount: Math.round(baseValue * 0.05), percentage: 5.0, type: 'positive' },
+            status: 'completed'
+          },
+          {
+            id: 3,
+            date: '2024-01-13',
+            category: 'Rebalance',
+            description: 'Conservative portfolio rebalancing',
+            impact: { amount: Math.round(baseValue * -0.002), percentage: -0.2, type: 'negative' },
+            status: 'completed'
+          }
+        ];
+        
+      case 'Balanced':
+        return [
+          {
+            id: 1,
+            date: '2024-01-15',
+            category: 'Trade',
+            description: 'Purchased REIT shares for diversification',
+            impact: { amount: Math.round(baseValue * 0.015), percentage: 1.5, type: 'positive' },
+            status: 'completed'
+          },
+          {
+            id: 2,
+            date: '2024-01-14',
+            category: 'Dividend',
+            description: 'Real estate dividend distribution',
+            impact: { amount: Math.round(baseValue * 0.006), percentage: 0.6, type: 'positive' },
+            status: 'completed'
+          },
+          {
+            id: 3,
+            date: '2024-01-13',
+            category: 'Trade',
+            description: 'Added small crypto position',
+            impact: { amount: Math.round(baseValue * 0.008), percentage: 0.8, type: 'positive' },
+            status: 'pending'
+          },
+          {
+            id: 4,
+            date: '2024-01-12',
+            category: 'Rebalance',
+            description: 'Portfolio rebalancing across asset classes',
+            impact: { amount: Math.round(baseValue * -0.003), percentage: -0.3, type: 'negative' },
+            status: 'completed'
+          }
+        ];
+        
+      case 'Aggressive':
+        return [
+          {
+            id: 1,
+            date: '2024-01-15',
+            category: 'Trade',
+            description: 'Increased crypto position in DeFi tokens',
+            impact: { amount: Math.round(baseValue * 0.035), percentage: 3.5, type: 'positive' },
+            status: 'completed'
+          },
+          {
+            id: 2,
+            date: '2024-01-14',
+            category: 'Trade',
+            description: 'Entered growth stock position',
+            impact: { amount: Math.round(baseValue * 0.028), percentage: 2.8, type: 'positive' },
+            status: 'completed'
+          },
+          {
+            id: 3,
+            date: '2024-01-13',
+            category: 'Trade',
+            description: 'Private equity investment commitment',
+            impact: { amount: Math.round(baseValue * 0.045), percentage: 4.5, type: 'positive' },
+            status: 'pending'
+          },
+          {
+            id: 4,
+            date: '2024-01-12',
+            category: 'Trade',
+            description: 'Sold underperforming positions',
+            impact: { amount: Math.round(baseValue * -0.015), percentage: -1.5, type: 'negative' },
+            status: 'completed'
+          },
+          {
+            id: 5,
+            date: '2024-01-11',
+            category: 'Fee',
+            description: 'Alternative investment management fee',
+            impact: { amount: Math.round(baseValue * -0.002), percentage: -0.2, type: 'negative' },
+            status: 'completed'
+          }
+        ];
+        
+      default:
+        return [];
     }
-  ];
+  };
+
+  const activities = getActivities();
 
   const filteredActivities = activities.filter(activity => {
     const categoryMatch = categoryFilter === 'all' || activity.category.toLowerCase() === categoryFilter;

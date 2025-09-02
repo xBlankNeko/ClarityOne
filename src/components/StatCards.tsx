@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useProfile } from '@/hooks/useProfile';
 
 interface StatCardProps {
   title: string;
@@ -34,6 +35,40 @@ const SentimentButton = ({ emoji, active, onClick }: { emoji: string; active: bo
 
 export default function StatCards() {
   const [selectedSentiment, setSelectedSentiment] = useState<'happy' | 'neutral' | 'sad'>('neutral');
+  const { currentProfile } = useProfile();
+
+  // Generate profile-specific data based on current profile
+  const getProfileData = () => {
+    const baseValue = parseFloat(currentProfile.money.replace(/[$,]/g, ''));
+    
+    let monthlyReturn, netProfit;
+    
+    switch (currentProfile.id) {
+      case 'profile1': // Conservative - $1.2M
+        monthlyReturn = '+1.8%';
+        netProfit = '+$156,240';
+        break;
+      case 'profile2': // Balanced - $2.8M  
+        monthlyReturn = '+2.4%';
+        netProfit = '+$485,320';
+        break;
+      case 'profile3': // Aggressive - $4.6M
+        monthlyReturn = '+3.2%';
+        netProfit = '+$892,150';
+        break;
+      default:
+        monthlyReturn = '+2.4%';
+        netProfit = '+$485,320';
+    }
+
+    return {
+      portfolioValue: currentProfile.money,
+      monthlyReturn,
+      netProfit
+    };
+  };
+
+  const profileData = getProfileData();
 
   const portfolioIcon = (
     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,19 +98,19 @@ export default function StatCards() {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
       <StatCard
         title="Total Portfolio Value"
-        value="$10,000,000"
+        value={profileData.portfolioValue}
         icon={portfolioIcon}
       />
       
       <StatCard
         title="Monthly Return"
-        value="+2.4%"
+        value={profileData.monthlyReturn}
         icon={returnIcon}
       />
       
       <StatCard
         title="Net Profit YTD"
-        value="+$485,320"
+        value={profileData.netProfit}
         icon={profitIcon}
       />
       

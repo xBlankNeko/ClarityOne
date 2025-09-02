@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { useProfile } from '@/hooks/useProfile';
 
 interface AllocationData {
   name: string;
@@ -13,57 +14,147 @@ interface AllocationData {
 
 export default function PortfolioAllocation() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const { currentProfile } = useProfile();
 
-  const allocationData: AllocationData[] = [
-    {
-      name: 'Equities',
-      value: 45,
-      amount: 4500000,
-      color: '#3b82f6',
-      breakdown: [
-        { name: 'Tech Stocks', value: 25, amount: 2500000 },
-        { name: 'Healthcare', value: 10, amount: 1000000 },
-        { name: 'Financial', value: 10, amount: 1000000 }
-      ]
-    },
-    {
-      name: 'Bonds',
-      value: 25,
-      amount: 2500000,
-      color: '#10b981',
-      breakdown: [
-        { name: 'Government Bonds', value: 15, amount: 1500000 },
-        { name: 'Corporate Bonds', value: 8, amount: 800000 },
-        { name: 'Municipal Bonds', value: 2, amount: 200000 }
-      ]
-    },
-    {
-      name: 'Cash',
-      value: 15,
-      amount: 1500000,
-      color: '#f59e0b'
-    },
-    {
-      name: 'Venture Capital',
-      value: 10,
-      amount: 1000000,
-      color: '#8b5cf6',
-      breakdown: [
-        { name: 'Early Stage', value: 6, amount: 600000 },
-        { name: 'Growth Stage', value: 4, amount: 400000 }
-      ]
-    },
-    {
-      name: 'Alternative Assets',
-      value: 5,
-      amount: 500000,
-      color: '#ef4444',
-      breakdown: [
-        { name: 'Real Estate', value: 3, amount: 300000 },
-        { name: 'Commodities', value: 2, amount: 200000 }
-      ]
+  // Generate profile-specific allocation data
+  const getAllocationData = (): AllocationData[] => {
+    const totalValue = parseFloat(currentProfile.money.replace(/[$,]/g, ''));
+    
+    // Different allocations based on risk profile and asset classes
+    let baseAllocation: AllocationData[];
+    
+    switch (currentProfile.risk) {
+      case 'Conservative':
+        baseAllocation = [
+          {
+            name: 'Bonds',
+            value: 50,
+            amount: totalValue * 0.50,
+            color: '#10b981',
+            breakdown: [
+              { name: 'Government Bonds', value: 30, amount: totalValue * 0.30 },
+              { name: 'Corporate Bonds', value: 15, amount: totalValue * 0.15 },
+              { name: 'Municipal Bonds', value: 5, amount: totalValue * 0.05 }
+            ]
+          },
+          {
+            name: 'Equities',
+            value: 30,
+            amount: totalValue * 0.30,
+            color: '#3b82f6',
+            breakdown: [
+              { name: 'Large Cap Stocks', value: 20, amount: totalValue * 0.20 },
+              { name: 'Dividend Stocks', value: 10, amount: totalValue * 0.10 }
+            ]
+          },
+          {
+            name: 'Cash',
+            value: 20,
+            amount: totalValue * 0.20,
+            color: '#f59e0b'
+          }
+        ];
+        break;
+        
+      case 'Balanced':
+        baseAllocation = [
+          {
+            name: 'Equities',
+            value: 45,
+            amount: totalValue * 0.45,
+            color: '#3b82f6',
+            breakdown: [
+              { name: 'Tech Stocks', value: 20, amount: totalValue * 0.20 },
+              { name: 'Healthcare', value: 15, amount: totalValue * 0.15 },
+              { name: 'Financial', value: 10, amount: totalValue * 0.10 }
+            ]
+          },
+          {
+            name: 'Real Estate',
+            value: 25,
+            amount: totalValue * 0.25,
+            color: '#8b5cf6',
+            breakdown: [
+              { name: 'REITs', value: 15, amount: totalValue * 0.15 },
+              { name: 'Direct Real Estate', value: 10, amount: totalValue * 0.10 }
+            ]
+          },
+          {
+            name: 'Bonds',
+            value: 15,
+            amount: totalValue * 0.15,
+            color: '#10b981'
+          },
+          {
+            name: 'Crypto',
+            value: 10,
+            amount: totalValue * 0.10,
+            color: '#ef4444'
+          },
+          {
+            name: 'Cash',
+            value: 5,
+            amount: totalValue * 0.05,
+            color: '#f59e0b'
+          }
+        ];
+        break;
+        
+      case 'Aggressive':
+        baseAllocation = [
+          {
+            name: 'Equities',
+            value: 50,
+            amount: totalValue * 0.50,
+            color: '#3b82f6',
+            breakdown: [
+              { name: 'Growth Stocks', value: 30, amount: totalValue * 0.30 },
+              { name: 'Tech Stocks', value: 20, amount: totalValue * 0.20 }
+            ]
+          },
+          {
+            name: 'Crypto',
+            value: 25,
+            amount: totalValue * 0.25,
+            color: '#ef4444',
+            breakdown: [
+              { name: 'Bitcoin', value: 15, amount: totalValue * 0.15 },
+              { name: 'Altcoins', value: 10, amount: totalValue * 0.10 }
+            ]
+          },
+          {
+            name: 'Alternative Assets',
+            value: 15,
+            amount: totalValue * 0.15,
+            color: '#8b5cf6',
+            breakdown: [
+              { name: 'Private Equity', value: 10, amount: totalValue * 0.10 },
+              { name: 'Hedge Funds', value: 5, amount: totalValue * 0.05 }
+            ]
+          },
+          {
+            name: 'Venture Capital',
+            value: 8,
+            amount: totalValue * 0.08,
+            color: '#a855f7'
+          },
+          {
+            name: 'Cash',
+            value: 2,
+            amount: totalValue * 0.02,
+            color: '#f59e0b'
+          }
+        ];
+        break;
+        
+      default:
+        baseAllocation = [];
     }
-  ];
+    
+    return baseAllocation;
+  };
+
+  const allocationData = getAllocationData();
 
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -139,7 +230,7 @@ export default function PortfolioAllocation() {
         </div>
         <div className="text-right">
           <p className="text-sm text-gray-500">Total Portfolio</p>
-          <p className="text-lg font-semibold text-gray-900">$10,000,000</p>
+          <p className="text-lg font-semibold text-gray-900">{currentProfile.money}</p>
         </div>
       </div>
 

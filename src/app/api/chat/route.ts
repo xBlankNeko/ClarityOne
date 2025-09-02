@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 // OpenRouter API configuration
-const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || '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';
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || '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';
 const MODEL_NAME = 'qwen/qwen-2.5-72b-instruct:free';
 const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 
 const SYSTEM_PROMPT = `
 You are ClarityOne, an AI-powered wealth manager and financial advisor.
+
 Whenever the user asks for:
 - a portfolio comparison,
 - investment projection,
@@ -19,7 +20,7 @@ ALWAYS respond with a valid JSON object containing:
 - a "charts" array (with chart specification objects).
 
 Each chart object must include:
-- type: (e.g. "bar", "pie"),
+- type: (e.g. "bar", "line", "pie"),
 - title: (short, descriptive chart title),
 - data: (array of objects with "name" and "value" fields).
 
@@ -28,7 +29,7 @@ Example response:
   "summary": "Here is the projected value of your crypto and ESG investments over the next 5 years.",
   "charts": [
     {
-      "type": "line",
+      "type": "bar",
       "title": "5-Year Investment Projection",
       "data": [
         { "name": "Year 1", "value": 110000 },

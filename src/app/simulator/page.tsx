@@ -349,6 +349,72 @@ These scenarios are calibrated for your ${profile.risk.toLowerCase()} risk toler
       return JSON.stringify(chartResponse);
     }
 
+    if (lowerMessage.includes('invest') || lowerMessage.includes('crypto') || lowerMessage.includes('return') || 
+        lowerMessage.includes('5 years') || lowerMessage.includes('bitcoin') || lowerMessage.includes('ethereum') ||
+        lowerMessage.includes('portfolio growth') || lowerMessage.includes('investment return')) {
+      // Return structured data with charts for investment/crypto queries
+      const cryptoReturn = profile.risk === 'Conservative' ? 8.5 : profile.risk === 'Balanced' ? 12.8 : 18.2;
+      const esgReturn = profile.risk === 'Conservative' ? 6.8 : profile.risk === 'Balanced' ? 9.2 : 12.5;
+      const bondsReturn = profile.risk === 'Conservative' ? 4.5 : profile.risk === 'Balanced' ? 5.2 : 5.8;
+      const equitiesReturn = profile.risk === 'Conservative' ? 7.2 : profile.risk === 'Balanced' ? 9.8 : 12.5;
+      
+      const initialInvestment = 10000; // Assuming $10k base investment
+      const blendedReturn = (cryptoReturn * 0.15 + esgReturn * 0.25 + bondsReturn * 0.35 + equitiesReturn * 0.25) / 100;
+      
+      const chartResponse = {
+        summary: `${profileContext}
+
+**Wealth Manager Investment Analysis & Return Projections for ${profile.name}:**
+
+🎯 **Investment Strategy Recommendation:**
+
+Based on your ${profile.risk.toLowerCase()} risk profile, I've analyzed potential returns across key asset classes for your investment query. The visualizations below show projected performance over a 5-year horizon.
+
+**Asset Class Analysis:**
+- **Crypto Assets**: ${cryptoReturn}% projected annual return (high volatility, ${profile.risk === 'Conservative' ? 'small allocation recommended' : profile.risk === 'Balanced' ? 'moderate allocation suitable' : 'higher allocation acceptable'})
+- **Renewable/ESG**: ${esgReturn}% projected annual return (sustainable growth focus)
+- **Bonds**: ${bondsReturn}% projected annual return (stability and income)
+- **Equities**: ${equitiesReturn}% projected annual return (growth potential)
+
+**Risk Assessment for ${profile.risk} Investor:**
+${profile.risk === 'Conservative' ? 
+  '- Crypto: 5-10% allocation maximum\n- Focus on established cryptocurrencies (BTC, ETH)\n- Emphasize bonds and dividend-paying stocks' :
+  profile.risk === 'Balanced' ?
+  '- Crypto: 10-20% allocation suitable\n- Diversified approach across asset classes\n- Regular rebalancing recommended' :
+  '- Crypto: 20-30% allocation acceptable\n- Higher risk tolerance allows for growth focus\n- Monitor volatility and adjust accordingly'
+}
+
+**Investment Recommendation:** Diversify across all four asset classes with weightings appropriate for your ${profile.risk.toLowerCase()} risk tolerance and ${profile.investmentGoal.toLowerCase()} objectives.`,
+        charts: [
+          {
+            type: 'bar',
+            title: 'Projected Annual Returns by Asset Class (%)',
+            data: [
+              { name: 'Crypto', value: cryptoReturn },
+              { name: 'Renewable/ESG', value: esgReturn },
+              { name: 'Bonds', value: bondsReturn },
+              { name: 'Equities', value: equitiesReturn }
+            ],
+            colors: ['#f59e0b', '#10b981', '#2563eb', '#8b5cf6']
+          },
+          {
+            type: 'line',
+            title: '5-Year Portfolio Value Projection ($10K Investment)',
+            data: [
+              { name: 'Year 1', value: Math.round(initialInvestment * (1 + blendedReturn)) },
+              { name: 'Year 2', value: Math.round(initialInvestment * Math.pow(1 + blendedReturn, 2)) },
+              { name: 'Year 3', value: Math.round(initialInvestment * Math.pow(1 + blendedReturn, 3)) },
+              { name: 'Year 4', value: Math.round(initialInvestment * Math.pow(1 + blendedReturn, 4)) },
+              { name: 'Year 5', value: Math.round(initialInvestment * Math.pow(1 + blendedReturn, 5)) }
+            ],
+            colors: ['#8b5cf6']
+          }
+        ]
+      };
+      
+      return JSON.stringify(chartResponse);
+    }
+
     return `${profileContext}
 
 **Wealth Manager Advisory for ${profile.name}:**

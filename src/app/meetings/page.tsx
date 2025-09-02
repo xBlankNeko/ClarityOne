@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Modal from '@/components/ui/Modal';
 import Toast from '@/components/ui/Toast';
 import { useToast } from '@/hooks/useToast';
+import { useProfile } from '@/hooks/useProfile';
+import Link from 'next/link';
 
 interface Meeting {
   id: string;
@@ -28,6 +30,7 @@ interface Meeting {
 
 export default function Meetings() {
   const { toasts, removeToast, showSuccess, showInfo } = useToast();
+  const { currentProfile } = useProfile();
   const [expandedSummaries, setExpandedSummaries] = useState<Set<string>>(new Set());
   const [selectedMeeting, setSelectedMeeting] = useState<Meeting | null>(null);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
@@ -144,6 +147,31 @@ export default function Meetings() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Meetings</h1>
           <p className="text-gray-600">Manage your appointments and meeting schedules</p>
+        </div>
+
+        {/* Current Profile Info */}
+        <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="bg-blue-100 rounded-full p-2">
+                <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-semibold text-blue-900">Active Profile: {currentProfile.name}</h3>
+                <p className="text-sm text-blue-700">
+                  {currentProfile.money} • {currentProfile.risk} Risk • {currentProfile.investmentGoal}
+                </p>
+              </div>
+            </div>
+            <Link 
+              href="/setting"
+              className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+            >
+              Switch Profile →
+            </Link>
+          </div>
         </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">

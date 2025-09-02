@@ -4,6 +4,8 @@ import { useState, useMemo } from 'react';
 import Modal from '@/components/ui/Modal';
 import Toast from '@/components/ui/Toast';
 import { useToast } from '@/hooks/useToast';
+import { useProfile } from '@/hooks/useProfile';
+import Link from 'next/link';
 
 interface Document {
   id: string;
@@ -34,6 +36,7 @@ const getFileIcon = (type: string) => {
 
 export default function MyDocuments() {
   const { toasts, removeToast, showSuccess, showWarning } = useToast();
+  const { currentProfile } = useProfile();
   const [selectedDocuments, setSelectedDocuments] = useState<Set<string>>(new Set());
   const [sortField, setSortField] = useState<SortField>('date');
   const [sortOrder, setSortOrder] = useState<SortOrder>('desc');
@@ -223,6 +226,31 @@ export default function MyDocuments() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">My Documents</h1>
           <p className="text-gray-600">Manage and organize your financial documents</p>
+        </div>
+
+        {/* Current Profile Info */}
+        <div className="mb-6 bg-green-50 border border-green-200 rounded-lg p-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="bg-green-100 rounded-full p-2">
+                <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-semibold text-green-900">Documents for: {currentProfile.name}</h3>
+                <p className="text-sm text-green-700">
+                  {currentProfile.money} Portfolio • {currentProfile.assetClasses.join(', ')}
+                </p>
+              </div>
+            </div>
+            <Link 
+              href="/setting"
+              className="text-green-600 hover:text-green-800 text-sm font-medium"
+            >
+              Switch Profile →
+            </Link>
+          </div>
         </div>
         
         <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">

@@ -3,9 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
+import { useProfile } from '@/hooks/useProfile';
+import { PREDEFINED_PROFILES } from '@/utils/profileManagement';
 
 const Sidebar = () => {
   const pathname = usePathname();
+  const { currentProfile, updateProfile } = useProfile();
 
   const navigationItems = [
     { href: '/dashboard', label: 'Dashboard', icon: '/icons/dashboard.svg' },
@@ -17,8 +20,10 @@ const Sidebar = () => {
     { href: '/logout', label: 'Logout', icon: '/icons/logout.svg' },
   ];
 
-  // Helper: always apply white filter to icons
-  const whiteIconFilter = 'brightness(0) saturate(100%) invert(100%)';
+  // Helper: get initials from profile name
+  const getInitials = (name: string) => {
+    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+  };
 
 
   return (
@@ -36,12 +41,24 @@ const Sidebar = () => {
         </Link>
       </div>
       {/* Profile Section */}
-      <div className="flex items-center gap-3 p-4">
-        <div className="w-10 h-10 flex items-center justify-center bg-white text-gray-800 rounded-full font-bold text-lg">
-          {/* Simple profile icon: initials */}
-          CT
+      <div className="p-4">
+        <div className="flex items-center gap-3 mb-3">
+          <div className="w-10 h-10 flex items-center justify-center bg-white text-gray-800 rounded-full font-bold text-lg">
+            {getInitials(currentProfile.name)}
+          </div>
+          <span className="font-semibold text-white text-base">{currentProfile.name}</span>
         </div>
-        <span className="font-semibold text-white text-base">Christopher Tan</span>
+        <select
+          value={currentProfile.id}
+          onChange={(e) => updateProfile(e.target.value)}
+          className="w-full text-sm border border-gray-600 bg-gray-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        >
+          {PREDEFINED_PROFILES.map((profile) => (
+            <option key={profile.id} value={profile.id} className="bg-gray-700 text-white">
+              {profile.name} - {profile.money}
+            </option>
+          ))}
+        </select>
       </div>
       {/* Navigation */}
       <nav className="flex-1 p-4">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import OpportunityRadar from "@/components/OpportunityRadar";
 import PortfolioHealthScore from "@/components/PortfolioHealthScore";
 import PortfolioWatch from "@/components/PortfolioWatch";
+import ProfileBanner from "@/components/ProfileBanner";
 
 export const metadata: Metadata = {
   title: "Insights - ClarityOne",
@@ -17,6 +18,9 @@ export default function Insights() {
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Insights</h1>
           <p className="text-gray-600">AI-powered portfolio insights and investment opportunities</p>
         </div>
+
+        {/* Profile Banner */}
+        <ProfileBanner />
 
         {/* Opportunity Radar Section */}
         <div className="mb-8">

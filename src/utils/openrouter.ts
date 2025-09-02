@@ -1,7 +1,7 @@
 // OpenRouter API utility for calling Qwen2.5 72B Instruct model
 
 const OPENROUTER_API_KEY = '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';
-const MODEL_NAME = 'qwen2.5-72b-instruct';
+const MODEL_NAME = 'qwen/qwen-2.5-72b-instruct:free';
 const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 export interface OpenRouterMessage {

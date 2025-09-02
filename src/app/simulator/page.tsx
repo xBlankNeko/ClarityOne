@@ -8,6 +8,7 @@ import { getSelectedProfile, generateProfileContext } from '@/utils/profileManag
 import { generateFinancialAdvice, OpenRouterMessage } from '@/utils/openrouter';
 import { extractPreferences, updateAccumulatedPreferences, generatePreferencesContext } from '@/utils/preferenceAccumulator';
 import { generatePortfolioContext } from '@/utils/portfolioCustomization';
+import ChartRenderer, { parseAIResponseForCharts, ChartData } from '@/components/ChartRenderer';
 
 interface ChatMessage {
   id: string;
@@ -20,6 +21,7 @@ interface ChatMessage {
     type: string;
     size: string;
   }>;
+  charts?: ChartData[];
 }
 
 interface UploadedFile {
@@ -142,11 +144,15 @@ ${preferencesContext}`;
         conversationHistory
       );
 
+      // Parse the AI response for charts
+      const parsedResponse = parseAIResponseForCharts(aiResponseContent);
+
       const aiResponse: ChatMessage = {
         id: (Date.now() + 1).toString(),
         type: 'ai',
-        content: aiResponseContent,
-        timestamp: new Date()
+        content: parsedResponse.summary,
+        timestamp: new Date(),
+        charts: parsedResponse.charts
       };
 
       setMessages(prev => [...prev, aiResponse]);
@@ -154,11 +160,17 @@ ${preferencesContext}`;
       console.error('Error calling OpenRouter API:', error);
       
       // Fallback to mock response on API error
+      const fallbackContent = `I apologize, but I'm experiencing technical difficulties connecting to my AI service. Here's a fallback response based on your query:\n\n${generateAIResponse(messageToSend, filesToProcess)}\n\n*Note: This is a simulated response. Please try again for AI-powered insights.*`;
+      
+      // Parse the fallback response for charts too
+      const parsedResponse = parseAIResponseForCharts(fallbackContent);
+      
       const aiResponse: ChatMessage = {
         id: (Date.now() + 1).toString(),
         type: 'ai',
-        content: `I apologize, but I'm experiencing technical difficulties connecting to my AI service. Here's a fallback response based on your query:\n\n${generateAIResponse(messageToSend, filesToProcess)}\n\n*Note: This is a simulated response. Please try again for AI-powered insights.*`,
-        timestamp: new Date()
+        content: parsedResponse.summary,
+        timestamp: new Date(),
+        charts: parsedResponse.charts
       };
       setMessages(prev => [...prev, aiResponse]);
     } finally {
@@ -199,26 +211,55 @@ Would you like me to run a specific simulation scenario tailored to your ${profi
     }
 
     const lowerMessage = message.toLowerCase();
-    if (lowerMessage.includes('portfolio') || lowerMessage.includes('allocation')) {
-      return `${profileContext}
+    if (lowerMessage.includes('portfolio') || lowerMessage.includes('allocation') || lowerMessage.includes('optimization')) {
+      // Return structured data with charts for portfolio allocation questions
+      const equityPercentage = profile.risk === 'Conservative' ? 50 : profile.risk === 'Balanced' ? 65 : 75;
+      const bondsPercentage = profile.risk === 'Conservative' ? 40 : profile.risk === 'Balanced' ? 25 : 15;
+      const alternativesPercentage = 10;
+      
+      const chartResponse = {
+        summary: `${profileContext}
 
 **Wealth Manager Portfolio Allocation Strategy:**
 
-Based on your ${profile.risk.toLowerCase()} risk tolerance and ${profile.investmentGoal.toLowerCase()} objective, I recommend:
+Based on your ${profile.risk.toLowerCase()} risk tolerance and ${profile.investmentGoal.toLowerCase()} objective, I've created visual portfolio recommendations below.
 
 🎯 **Optimal Allocation for ${profile.name}:**
-- Equities: ${profile.risk === 'Conservative' ? '50%' : profile.risk === 'Balanced' ? '65%' : '75%'} (aligned with ${profile.risk.toLowerCase()} approach)
-- Fixed Income: ${profile.risk === 'Conservative' ? '40%' : profile.risk === 'Balanced' ? '25%' : '15%'}
-- Alternatives: ${profile.risk === 'Conservative' ? '10%' : profile.risk === 'Balanced' ? '10%' : '10%'}
+- Equities: ${equityPercentage}% (aligned with ${profile.risk.toLowerCase()} approach)
+- Fixed Income: ${bondsPercentage}%
+- Alternatives: ${alternativesPercentage}%
 
 📈 **Expected Performance for ${profile.money} Portfolio:**
 - Annual Return: ${profile.risk === 'Conservative' ? '6.5% - 8.2%' : profile.risk === 'Balanced' ? '8.5% - 11.2%' : '10.5% - 14.5%'}
 - Volatility: ${profile.risk === 'Conservative' ? '8-12%' : profile.risk === 'Balanced' ? '12-15%' : '16-20%'}
 - Sharpe Ratio: ${profile.risk === 'Conservative' ? '0.65' : profile.risk === 'Balanced' ? '0.75' : '0.70'}
 
-This allocation prioritizes your ${profile.investmentGoal.toLowerCase()} goals while respecting your ${profile.risk.toLowerCase()} risk profile.
-
-Would you like me to run a stress test or scenario analysis for this allocation?`;
+This allocation prioritizes your ${profile.investmentGoal.toLowerCase()} goals while respecting your ${profile.risk.toLowerCase()} risk profile.`,
+        charts: [
+          {
+            type: 'pie',
+            title: 'Recommended Portfolio Allocation',
+            data: [
+              { name: 'Equities', value: equityPercentage },
+              { name: 'Fixed Income', value: bondsPercentage },
+              { name: 'Alternatives', value: alternativesPercentage }
+            ],
+            colors: ['#2563eb', '#10b981', '#f59e0b']
+          },
+          {
+            type: 'bar',
+            title: 'Expected Annual Returns by Asset Class',
+            data: [
+              { name: 'Equities', value: profile.risk === 'Conservative' ? 7.5 : profile.risk === 'Balanced' ? 9.8 : 12.5 },
+              { name: 'Fixed Income', value: profile.risk === 'Conservative' ? 4.2 : profile.risk === 'Balanced' ? 4.8 : 5.2 },
+              { name: 'Alternatives', value: profile.risk === 'Conservative' ? 6.8 : profile.risk === 'Balanced' ? 8.5 : 10.2 }
+            ],
+            colors: ['#2563eb', '#10b981', '#f59e0b']
+          }
+        ]
+      };
+      
+      return JSON.stringify(chartResponse);
     }
 
     if (lowerMessage.includes('risk') || lowerMessage.includes('assessment')) {
@@ -254,29 +295,58 @@ ${profile.risk === 'Conservative' ?
 **Wealth Manager Recommendations:** Your current risk profile aligns well with ${profile.investmentGoal.toLowerCase()} investment goals. Consider periodic rebalancing to maintain target allocations.`;
     }
 
-    if (lowerMessage.includes('simulation') || lowerMessage.includes('scenario')) {
-      return `${profileContext}
+    if (lowerMessage.includes('simulation') || lowerMessage.includes('scenario') || lowerMessage.includes('stress') || lowerMessage.includes('compare')) {
+      // Return structured data with charts for scenario analysis
+      const bullReturn = profile.risk === 'Conservative' ? 12.8 : profile.risk === 'Balanced' ? 16.8 : 22.4;
+      const bearReturn = profile.risk === 'Conservative' ? -6.4 : profile.risk === 'Balanced' ? -12.4 : -18.9;
+      const normalReturn = profile.risk === 'Conservative' ? 7.2 : profile.risk === 'Balanced' ? 9.8 : 12.5;
+      
+      const chartResponse = {
+        summary: `${profileContext}
 
 **Wealth Manager Scenario Simulation for ${profile.name}:**
 
 🎯 **Personalized Scenario Analysis Results:**
 
+I've analyzed multiple market scenarios for your ${profile.money} portfolio. The visualizations below show potential outcomes under different market conditions.
+
 **Bull Market Scenario (+20% equities):**
-- Portfolio Return: ${profile.risk === 'Conservative' ? '+12.8%' : profile.risk === 'Balanced' ? '+16.8%' : '+22.4%'}
+- Portfolio Return: +${bullReturn}%
 - Max Drawdown: ${profile.risk === 'Conservative' ? '-5.2%' : profile.risk === 'Balanced' ? '-8.2%' : '-12.7%'}
 
 **Bear Market Scenario (-30% equities):**
-- Portfolio Return: ${profile.risk === 'Conservative' ? '-6.4%' : profile.risk === 'Balanced' ? '-12.4%' : '-18.9%'}
-- Max Drawdown: ${profile.risk === 'Conservative' ? '-12.7%' : profile.risk === 'Balanced' ? '-18.7%' : '-25.3%'}
-
-**${profile.investmentGoal} Focused Scenario:**
-- Portfolio Return: ${profile.investmentGoal === 'Preservation' ? '-2.9%' : profile.investmentGoal === 'Growth' ? '+14.8%' : '+8.2%'}
-- ${profile.risk === 'Conservative' ? 'Capital preservation' : 'Defensive assets'} provide ${profile.risk === 'Conservative' ? '25%' : '15%'} downside protection
+- Portfolio Return: ${bearReturn}%
+- Recovery Time: ${profile.risk === 'Conservative' ? '18 months' : profile.risk === 'Balanced' ? '24 months' : '30 months'}
 
 **Analysis for ${profile.money} Portfolio:**
-These scenarios are calibrated for your ${profile.risk.toLowerCase()} risk tolerance and ${profile.investmentGoal.toLowerCase()} objectives.
-
-Would you like me to test additional scenarios or adjust parameters specific to your investment profile?`;
+These scenarios are calibrated for your ${profile.risk.toLowerCase()} risk tolerance and ${profile.investmentGoal.toLowerCase()} objectives.`,
+        charts: [
+          {
+            type: 'bar',
+            title: 'Portfolio Performance Under Different Market Scenarios',
+            data: [
+              { name: 'Bull Market', value: bullReturn },
+              { name: 'Normal Market', value: normalReturn },
+              { name: 'Bear Market', value: Math.abs(bearReturn) },
+            ],
+            colors: ['#10b981', '#2563eb', '#ef4444']
+          },
+          {
+            type: 'line',
+            title: '5-Year Portfolio Value Projection ($000s)',
+            data: [
+              { name: 'Year 1', value: 1000 },
+              { name: 'Year 2', value: 1000 * (1 + normalReturn/100) },
+              { name: 'Year 3', value: 1000 * Math.pow(1 + normalReturn/100, 2) },
+              { name: 'Year 4', value: 1000 * Math.pow(1 + normalReturn/100, 3) },
+              { name: 'Year 5', value: 1000 * Math.pow(1 + normalReturn/100, 4) }
+            ],
+            colors: ['#8b5cf6']
+          }
+        ]
+      };
+      
+      return JSON.stringify(chartResponse);
     }
 
     return `${profileContext}
@@ -511,13 +581,26 @@ Feel free to upload documents or ask specific questions about your investments!`
                   className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${
+                    className={`${
+                      message.charts && message.charts.length > 0 
+                        ? 'max-w-2xl lg:max-w-4xl' 
+                        : 'max-w-xs lg:max-w-md'
+                    } px-4 py-3 rounded-lg ${
                       message.type === 'user'
                         ? 'bg-blue-600 text-white'
                         : 'bg-gray-100 text-gray-900'
                     }`}
                   >
                     <div className="whitespace-pre-wrap text-sm">{message.content}</div>
+                    
+                    {/* Render charts if available */}
+                    {message.charts && message.charts.length > 0 && (
+                      <div className="mt-3 space-y-3">
+                        {message.charts.map((chart, index) => (
+                          <ChartRenderer key={index} chartData={chart} />
+                        ))}
+                      </div>
+                    )}
                     
                     {message.attachments && message.attachments.length > 0 && (
                       <div className="mt-2 space-y-1">

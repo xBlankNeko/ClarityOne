@@ -5,6 +5,7 @@ import Modal from '@/components/ui/Modal';
 import Toast from '@/components/ui/Toast';
 import { useToast } from '@/hooks/useToast';
 import { generatePortfolioContext } from '@/utils/portfolioCustomization';
+import { generateFinancialAdvice, OpenRouterMessage } from '@/utils/openrouter';
 
 interface ChatMessage {
   id: string;
@@ -56,12 +57,15 @@ export default function Simulator() {
   const handleSendMessage = async () => {
     if (!currentMessage.trim() && uploadedFiles.length === 0) return;
 
+    const messageToSend = currentMessage;
+    const filesToProcess = [...uploadedFiles];
+
     const userMessage: ChatMessage = {
       id: Date.now().toString(),
       type: 'user',
-      content: currentMessage,
+      content: messageToSend,
       timestamp: new Date(),
-      attachments: uploadedFiles.map(file => ({
+      attachments: filesToProcess.map(file => ({
         id: file.id,
         name: file.name,
         type: file.type,
@@ -74,17 +78,53 @@ export default function Simulator() {
     setUploadedFiles([]);
     setIsTyping(true);
 
-    // Simulate AI response
-    setTimeout(() => {
+    try {
+      // Get portfolio context
+      const portfolioContext = generatePortfolioContext();
+      
+      // Build conversation history for context (last 5 messages)
+      const conversationHistory: OpenRouterMessage[] = messages
+        .slice(-5)
+        .map(msg => ({
+          role: msg.type === 'user' ? 'user' as const : 'assistant' as const,
+          content: msg.content
+        }));
+
+      // Add file context if files were uploaded
+      let userMessageWithFiles = messageToSend;
+      if (filesToProcess.length > 0) {
+        userMessageWithFiles = `${messageToSend}\n\n[User uploaded ${filesToProcess.length} file(s): ${filesToProcess.map(f => f.name).join(', ')}. Please analyze and provide insights based on these documents in the context of their portfolio.]`;
+      }
+
+      // Call OpenRouter API
+      const aiResponseContent = await generateFinancialAdvice(
+        userMessageWithFiles,
+        portfolioContext,
+        conversationHistory
+      );
+
       const aiResponse: ChatMessage = {
         id: (Date.now() + 1).toString(),
         type: 'ai',
-        content: generateAIResponse(currentMessage, uploadedFiles),
+        content: aiResponseContent,
+        timestamp: new Date()
+      };
+
+      setMessages(prev => [...prev, aiResponse]);
+    } catch (error) {
+      console.error('Error calling OpenRouter API:', error);
+      
+      // Fallback to mock response on API error
+      const aiResponse: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        type: 'ai',
+        content: `I apologize, but I'm experiencing technical difficulties connecting to my AI service. Here's a fallback response based on your query:\n\n${generateAIResponse(messageToSend, filesToProcess)}\n\n*Note: This is a simulated response. Please try again for AI-powered insights.*`,
         timestamp: new Date()
       };
       setMessages(prev => [...prev, aiResponse]);
+    } finally {
       setIsTyping(false);
-    }, 1500 + Math.random() * 2000); // Random delay 1.5-3.5 seconds
+    }
   };
 
   const generateAIResponse = (message: string, files: UploadedFile[]): string => {

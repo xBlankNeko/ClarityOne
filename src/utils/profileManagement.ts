@@ -13,7 +13,7 @@ export interface Profile {
 export const PREDEFINED_PROFILES: Profile[] = [
   {
     id: 'profile1',
-    name: 'Profile 1',
+    name: 'James',
     money: '$1,200,000',
     risk: 'Conservative',
     assetClasses: ['Stocks', 'Bonds'],
@@ -21,7 +21,7 @@ export const PREDEFINED_PROFILES: Profile[] = [
   },
   {
     id: 'profile2', 
-    name: 'Profile 2',
+    name: 'Amelia',
     money: '$2,800,000',
     risk: 'Balanced',
     assetClasses: ['Stocks', 'Real Estate', 'Crypto'],
@@ -29,7 +29,7 @@ export const PREDEFINED_PROFILES: Profile[] = [
   },
   {
     id: 'profile3',
-    name: 'Profile 3', 
+    name: 'Alicia', 
     money: '$4,600,000',
     risk: 'Aggressive',
     assetClasses: ['Stocks', 'Crypto', 'Other'],
@@ -42,7 +42,7 @@ const SELECTED_PROFILE_KEY = 'selectedProfile';
 // Get currently selected profile from localStorage
 export const getSelectedProfile = (): Profile => {
   if (typeof window === 'undefined') {
-    return PREDEFINED_PROFILES[0]; // Default to Profile 1 for SSR
+    return PREDEFINED_PROFILES[0]; // Default to James for SSR
   }
 
   try {
@@ -57,7 +57,7 @@ export const getSelectedProfile = (): Profile => {
     console.error('Error getting selected profile:', error);
   }
   
-  // Default to Profile 1 if nothing saved or error occurred
+  // Default to James if nothing saved or error occurred
   return PREDEFINED_PROFILES[0];
 };
 

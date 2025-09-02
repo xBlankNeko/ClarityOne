@@ -28,12 +28,12 @@ interface UploadedFile {
 }
 
 export default function Simulator() {
-  const { toasts, removeToast, showSuccess, showError } = useToast();
+  const { toasts, removeToast, showSuccess } = useToast();
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: '1',
       type: 'ai',
-      content: 'Hello! I&apos;m your AI financial advisor assistant powered by Qwen2.5 72B Instruct. I can help you analyze portfolios, run simulations, and provide investment insights. How can I assist you today?',
+      content: 'Hello! I&apos;m your AI financial advisor assistant. I can help you analyze portfolios, run simulations, and provide investment insights. How can I assist you today?',
       timestamp: new Date(Date.now() - 10 * 60 * 1000) // 10 minutes ago
     }
   ]);
@@ -70,67 +70,127 @@ export default function Simulator() {
     };
 
     setMessages(prev => [...prev, userMessage]);
-    const messageToSend = currentMessage;
     setCurrentMessage('');
     setUploadedFiles([]);
     setIsTyping(true);
 
-    try {
-      // Get portfolio context for the AI
-      const portfolioContext = generatePortfolioContext();
-      
-      // Add file analysis context if files are uploaded
-      let contextWithFiles = portfolioContext;
-      if (uploadedFiles.length > 0) {
-        contextWithFiles += `\n\nThe user has uploaded ${uploadedFiles.length} file(s): ${uploadedFiles.map(f => f.name).join(', ')}. Please acknowledge these files and provide relevant analysis.`;
-      }
-
-      // Call OpenRouter API
-      const response = await fetch('/api/openrouter-chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          message: messageToSend,
-          context: contextWithFiles
-        }),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to get AI response');
-      }
-
-      const data = await response.json();
-      
+    // Simulate AI response
+    setTimeout(() => {
       const aiResponse: ChatMessage = {
         id: (Date.now() + 1).toString(),
         type: 'ai',
-        content: data.content,
+        content: generateAIResponse(currentMessage, uploadedFiles),
         timestamp: new Date()
       };
-      
       setMessages(prev => [...prev, aiResponse]);
-      
-    } catch (error) {
-      console.error('Error sending message:', error);
-      
-      // Show error to user and add fallback response
-      showError('Failed to get AI response. Please try again.');
-      
-      const errorResponse: ChatMessage = {
-        id: (Date.now() + 1).toString(),
-        type: 'ai',
-        content: '🚨 I apologize, but I\'m currently experiencing connectivity issues. Please try your question again in a moment. In the meantime, you can explore the simulation tools in the sidebar or review your portfolio analysis.',
-        timestamp: new Date()
-      };
-      
-      setMessages(prev => [...prev, errorResponse]);
-      
-    } finally {
       setIsTyping(false);
+    }, 1500 + Math.random() * 2000); // Random delay 1.5-3.5 seconds
+  };
+
+  const generateAIResponse = (message: string, files: UploadedFile[]): string => {
+    // Get portfolio customization context
+    const portfolioContext = generatePortfolioContext();
+    
+    if (files.length > 0) {
+      return `Thank you for uploading ${files.length} file(s). I've analyzed the documents based on your profile:
+
+${portfolioContext}
+
+📊 **Portfolio Analysis:**
+- Current allocation shows 60% equity, 30% bonds, 10% alternatives
+- Risk score: Moderate (6/10)
+- Performance: +12.3% YTD vs benchmark +10.8%
+
+💡 **Key Insights:**
+- Consider rebalancing international exposure (currently 15%, recommended 25-30%)
+- ESG holdings at 20% - aligned with target
+- Cash position at 3% is optimal for current market conditions
+
+🎯 **Recommendations:**
+1. Increase emerging markets allocation by 5%
+2. Reduce domestic large-cap exposure by 3%
+3. Monitor interest rate sensitivity in bond portfolio
+
+Would you like me to run a specific simulation scenario based on this analysis?`;
     }
+
+    const lowerMessage = message.toLowerCase();
+    if (lowerMessage.includes('portfolio') || lowerMessage.includes('allocation')) {
+      return `${portfolioContext}
+
+Based on your profile and current portfolio configuration, I recommend the following allocation strategy:
+
+🎯 **Optimal Allocation:**
+- Equities: 65% (Currently 60%)
+- Fixed Income: 25% (Currently 30%)
+- Alternatives: 10% (Currently 10%)
+
+📈 **Expected Performance:**
+- Annual Return: 8.5% - 11.2%
+- Volatility: 12-15%
+- Sharpe Ratio: 0.75
+
+Would you like me to run a stress test or scenario analysis?`;
+    }
+
+    if (lowerMessage.includes('risk') || lowerMessage.includes('assessment')) {
+      return `${portfolioContext}
+
+📊 **Risk Assessment Results:**
+
+🔴 **High Risk Factors:**
+- Market concentration in tech sector (25%)
+- Currency exposure (15% international without hedging)
+
+🟡 **Medium Risk Factors:**
+- Interest rate sensitivity in bond portfolio
+- Liquidity constraints in alternative investments
+
+🟢 **Low Risk Factors:**
+- Diversification across asset classes
+- Strong credit quality in fixed income
+
+**Risk Score: 6.2/10** (Moderate)
+
+Recommendations: Consider diversification adjustments and hedging strategies.`;
+    }
+
+    if (lowerMessage.includes('simulation') || lowerMessage.includes('scenario')) {
+      return `${portfolioContext}
+
+🎯 **Scenario Simulation Results:**
+
+**Bull Market Scenario (+20% equities):**
+- Portfolio Return: +16.8%
+- Max Drawdown: -8.2%
+
+**Bear Market Scenario (-30% equities):**
+- Portfolio Return: -12.4%
+- Max Drawdown: -18.7%
+
+**Recession Scenario:**
+- Portfolio Return: -8.9%
+- Defensive assets provide 15% downside protection
+
+Would you like me to test additional scenarios or adjust parameters?`;
+    }
+
+    return `${portfolioContext}
+
+I understand you're asking about "${message}". Based on current market conditions and your portfolio profile, I can help you with:
+
+🔍 **Available Analysis:**
+- Portfolio optimization and rebalancing
+- Risk assessment and stress testing
+- Scenario planning and simulations
+- Market outlook and recommendations
+
+📊 **Current Market Insights:**
+- VIX at 18.5 (moderate volatility)
+- 10Y Treasury at 4.2%
+- S&P 500 P/E ratio: 21.3x
+
+Feel free to upload documents or ask specific questions about your investments!`;
   };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -197,7 +257,7 @@ export default function Simulator() {
           <div className="flex justify-between items-center">
             <div>
               <h1 className="text-3xl font-bold text-gray-900 mb-2">AI Financial Advisor</h1>
-              <p className="text-gray-600">Get intelligent portfolio insights powered by Qwen2.5 72B Instruct via OpenRouter</p>
+              <p className="text-gray-600">Get intelligent portfolio insights and investment guidance</p>
             </div>
             <div className="flex gap-3">
               <button
@@ -293,7 +353,7 @@ export default function Simulator() {
                 <div>
                   <h3 className="font-semibold">Financial Advisor AI</h3>
                   <p className="text-sm text-gray-600">
-                    {isTyping ? 'Powered by Qwen2.5 72B • Typing...' : 'Powered by Qwen2.5 72B • Ready to help'}
+                    {isTyping ? 'Typing...' : 'Online • Ready to help'}
                   </p>
                 </div>
               </div>

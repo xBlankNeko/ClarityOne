@@ -82,3 +82,17 @@ export const setSelectedProfile = (profileId: string): void => {
 export const getProfileById = (profileId: string): Profile | null => {
   return PREDEFINED_PROFILES.find(p => p.id === profileId) || null;
 };
+
+// Generate a context string for AI that includes the selected user profile details
+export const generateProfileContext = (): string => {
+  const profile = getSelectedProfile();
+  
+  return `User Profile Context:
+- Name: ${profile.name}
+- Portfolio Value: ${profile.money}
+- Risk Tolerance: ${profile.risk}
+- Preferred Asset Classes: ${profile.assetClasses.join(', ')}
+- Investment Goal: ${profile.investmentGoal}
+
+As a professional wealth manager, please provide personalized investment recommendations and advice tailored specifically to this client's profile, risk tolerance, and investment objectives.`;
+};

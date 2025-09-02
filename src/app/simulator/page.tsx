@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import Modal from '@/components/ui/Modal';
 import Toast from '@/components/ui/Toast';
 import { useToast } from '@/hooks/useToast';
-import { generatePortfolioContext } from '@/utils/portfolioCustomization';
+import { getSelectedProfile, generateProfileContext } from '@/utils/profileManagement';
 import { generateFinancialAdvice, OpenRouterMessage } from '@/utils/openrouter';
 
 interface ChatMessage {
@@ -30,11 +30,12 @@ interface UploadedFile {
 
 export default function Simulator() {
   const { toasts, removeToast, showSuccess } = useToast();
+  const [currentProfile, setCurrentProfile] = useState(() => getSelectedProfile());
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: '1',
       type: 'ai',
-      content: 'Hello! I&apos;m your AI financial advisor assistant. I can help you analyze portfolios, run simulations, and provide investment insights. How can I assist you today?',
+      content: `Hello! I'm your dedicated wealth manager and financial advisor. I can provide personalized investment recommendations, portfolio analysis, and comprehensive financial guidance tailored to your profile.\n\n**Current Profile:** ${getSelectedProfile().name}\n**Portfolio Value:** ${getSelectedProfile().money}\n**Risk Tolerance:** ${getSelectedProfile().risk}\n**Investment Goal:** ${getSelectedProfile().investmentGoal}\n\nHow can I assist you with your investment strategy today?`,
       timestamp: new Date(Date.now() - 10 * 60 * 1000) // 10 minutes ago
     }
   ]);
@@ -53,6 +54,27 @@ export default function Simulator() {
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  // Listen for profile changes
+  useEffect(() => {
+    const handleProfileChange = () => {
+      const newProfile = getSelectedProfile();
+      setCurrentProfile(newProfile);
+      
+      // Add a system message about profile change
+      const profileChangeMessage: ChatMessage = {
+        id: Date.now().toString(),
+        type: 'ai',
+        content: `**Profile Updated**\n\nI've updated your client profile to: **${newProfile.name}**\n\n**New Profile Details:**\n- Portfolio Value: ${newProfile.money}\n- Risk Tolerance: ${newProfile.risk}\n- Preferred Asset Classes: ${newProfile.assetClasses.join(', ')}\n- Investment Goal: ${newProfile.investmentGoal}\n\nAll my future recommendations will be tailored to this profile. How can I assist you with your investment strategy?`,
+        timestamp: new Date()
+      };
+      
+      setMessages(prev => [...prev, profileChangeMessage]);
+    };
+
+    window.addEventListener('profileChanged', handleProfileChange);
+    return () => window.removeEventListener('profileChanged', handleProfileChange);
+  }, []);
 
   const handleSendMessage = async () => {
     if (!currentMessage.trim() && uploadedFiles.length === 0) return;
@@ -79,8 +101,8 @@ export default function Simulator() {
     setIsTyping(true);
 
     try {
-      // Get portfolio context
-      const portfolioContext = generatePortfolioContext();
+      // Get current profile context for personalized recommendations
+      const profileContext = generateProfileContext();
       
       // Build conversation history for context (last 5 messages)
       const conversationHistory: OpenRouterMessage[] = messages
@@ -93,13 +115,13 @@ export default function Simulator() {
       // Add file context if files were uploaded
       let userMessageWithFiles = messageToSend;
       if (filesToProcess.length > 0) {
-        userMessageWithFiles = `${messageToSend}\n\n[User uploaded ${filesToProcess.length} file(s): ${filesToProcess.map(f => f.name).join(', ')}. Please analyze and provide insights based on these documents in the context of their portfolio.]`;
+        userMessageWithFiles = `${messageToSend}\n\n[User uploaded ${filesToProcess.length} file(s): ${filesToProcess.map(f => f.name).join(', ')}. Please analyze and provide insights based on these documents in the context of their portfolio and investment profile.]`;
       }
 
-      // Call OpenRouter API
+      // Call OpenRouter API with profile context
       const aiResponseContent = await generateFinancialAdvice(
         userMessageWithFiles,
-        portfolioContext,
+        profileContext,
         conversationHistory
       );
 
@@ -128,107 +150,137 @@ export default function Simulator() {
   };
 
   const generateAIResponse = (message: string, files: UploadedFile[]): string => {
-    // Get portfolio customization context
-    const portfolioContext = generatePortfolioContext();
+    // Get current profile context for personalized recommendations
+    const profile = getSelectedProfile();
+    const profileContext = `**Client Profile: ${profile.name}**
+- Portfolio Value: ${profile.money}
+- Risk Tolerance: ${profile.risk}
+- Preferred Asset Classes: ${profile.assetClasses.join(', ')}
+- Investment Goal: ${profile.investmentGoal}`;
     
     if (files.length > 0) {
-      return `Thank you for uploading ${files.length} file(s). I've analyzed the documents based on your profile:
+      return `Thank you for uploading ${files.length} file(s). As your wealth manager, I've analyzed the documents based on your profile:
 
-${portfolioContext}
+${profileContext}
 
-📊 **Portfolio Analysis:**
+📊 **Portfolio Analysis & Wealth Management Recommendations:**
 - Current allocation shows 60% equity, 30% bonds, 10% alternatives
-- Risk score: Moderate (6/10)
+- Risk assessment: Aligned with your ${profile.risk.toLowerCase()} risk tolerance
 - Performance: +12.3% YTD vs benchmark +10.8%
 
-💡 **Key Insights:**
-- Consider rebalancing international exposure (currently 15%, recommended 25-30%)
-- ESG holdings at 20% - aligned with target
-- Cash position at 3% is optimal for current market conditions
+💡 **Personalized Investment Insights:**
+- Based on your ${profile.investmentGoal.toLowerCase()} goal, consider rebalancing international exposure
+- Your preferred asset classes (${profile.assetClasses.join(', ')}) are well-represented
+- Cash position optimization for ${profile.money} portfolio
 
-🎯 **Recommendations:**
-1. Increase emerging markets allocation by 5%
-2. Reduce domestic large-cap exposure by 3%
-3. Monitor interest rate sensitivity in bond portfolio
+🎯 **Wealth Manager Recommendations:**
+1. Increase emerging markets allocation by 5% (suitable for ${profile.risk.toLowerCase()} investors)
+2. Consider tax-loss harvesting opportunities for ${profile.money} portfolio
+3. Monitor interest rate sensitivity given your ${profile.investmentGoal.toLowerCase()} objectives
 
-Would you like me to run a specific simulation scenario based on this analysis?`;
+Would you like me to run a specific simulation scenario tailored to your ${profile.name} profile?`;
     }
 
     const lowerMessage = message.toLowerCase();
     if (lowerMessage.includes('portfolio') || lowerMessage.includes('allocation')) {
-      return `${portfolioContext}
+      return `${profileContext}
 
-Based on your profile and current portfolio configuration, I recommend the following allocation strategy:
+**Wealth Manager Portfolio Allocation Strategy:**
 
-🎯 **Optimal Allocation:**
-- Equities: 65% (Currently 60%)
-- Fixed Income: 25% (Currently 30%)
-- Alternatives: 10% (Currently 10%)
+Based on your ${profile.risk.toLowerCase()} risk tolerance and ${profile.investmentGoal.toLowerCase()} objective, I recommend:
 
-📈 **Expected Performance:**
-- Annual Return: 8.5% - 11.2%
-- Volatility: 12-15%
-- Sharpe Ratio: 0.75
+🎯 **Optimal Allocation for ${profile.name}:**
+- Equities: ${profile.risk === 'Conservative' ? '50%' : profile.risk === 'Balanced' ? '65%' : '75%'} (aligned with ${profile.risk.toLowerCase()} approach)
+- Fixed Income: ${profile.risk === 'Conservative' ? '40%' : profile.risk === 'Balanced' ? '25%' : '15%'}
+- Alternatives: ${profile.risk === 'Conservative' ? '10%' : profile.risk === 'Balanced' ? '10%' : '10%'}
 
-Would you like me to run a stress test or scenario analysis?`;
+📈 **Expected Performance for ${profile.money} Portfolio:**
+- Annual Return: ${profile.risk === 'Conservative' ? '6.5% - 8.2%' : profile.risk === 'Balanced' ? '8.5% - 11.2%' : '10.5% - 14.5%'}
+- Volatility: ${profile.risk === 'Conservative' ? '8-12%' : profile.risk === 'Balanced' ? '12-15%' : '16-20%'}
+- Sharpe Ratio: ${profile.risk === 'Conservative' ? '0.65' : profile.risk === 'Balanced' ? '0.75' : '0.70'}
+
+This allocation prioritizes your ${profile.investmentGoal.toLowerCase()} goals while respecting your ${profile.risk.toLowerCase()} risk profile.
+
+Would you like me to run a stress test or scenario analysis for this allocation?`;
     }
 
     if (lowerMessage.includes('risk') || lowerMessage.includes('assessment')) {
-      return `${portfolioContext}
+      return `${profileContext}
 
-📊 **Risk Assessment Results:**
+**Wealth Manager Risk Assessment for ${profile.name}:**
 
-🔴 **High Risk Factors:**
-- Market concentration in tech sector (25%)
-- Currency exposure (15% international without hedging)
+🔍 **Risk Profile Analysis:**
+Your ${profile.risk.toLowerCase()} risk tolerance is well-suited for:
 
-🟡 **Medium Risk Factors:**
-- Interest rate sensitivity in bond portfolio
-- Liquidity constraints in alternative investments
+${profile.risk === 'Conservative' ? 
+  `🟢 **Conservative Investment Approach:**
+- Focus on capital preservation and steady income
+- Emphasis on high-grade bonds and dividend-paying stocks
+- Lower volatility, stable returns priority` :
+  profile.risk === 'Balanced' ?
+  `🟡 **Balanced Investment Approach:**
+- Moderate growth with controlled risk
+- Diversified mix of growth and income investments
+- Balanced risk-return optimization` :
+  `🔴 **Aggressive Investment Approach:**
+- Growth-focused with higher risk tolerance
+- Emphasis on growth stocks and alternative investments
+- Higher volatility acceptable for potential higher returns`}
 
-🟢 **Low Risk Factors:**
-- Diversification across asset classes
-- Strong credit quality in fixed income
+**Risk Factors for ${profile.money} Portfolio:**
+- Asset allocation risk: Managed through your preferred ${profile.assetClasses.join(', ')} allocation
+- Market risk: Appropriate for ${profile.risk.toLowerCase()} investor profile
+- Liquidity risk: Optimized for ${profile.investmentGoal.toLowerCase()} objectives
 
-**Risk Score: 6.2/10** (Moderate)
+**Risk Score: ${profile.risk === 'Conservative' ? '3.5/10' : profile.risk === 'Balanced' ? '6.2/10' : '8.5/10'}** (${profile.risk})
 
-Recommendations: Consider diversification adjustments and hedging strategies.`;
+**Wealth Manager Recommendations:** Your current risk profile aligns well with ${profile.investmentGoal.toLowerCase()} investment goals. Consider periodic rebalancing to maintain target allocations.`;
     }
 
     if (lowerMessage.includes('simulation') || lowerMessage.includes('scenario')) {
-      return `${portfolioContext}
+      return `${profileContext}
 
-🎯 **Scenario Simulation Results:**
+**Wealth Manager Scenario Simulation for ${profile.name}:**
+
+🎯 **Personalized Scenario Analysis Results:**
 
 **Bull Market Scenario (+20% equities):**
-- Portfolio Return: +16.8%
-- Max Drawdown: -8.2%
+- Portfolio Return: ${profile.risk === 'Conservative' ? '+12.8%' : profile.risk === 'Balanced' ? '+16.8%' : '+22.4%'}
+- Max Drawdown: ${profile.risk === 'Conservative' ? '-5.2%' : profile.risk === 'Balanced' ? '-8.2%' : '-12.7%'}
 
 **Bear Market Scenario (-30% equities):**
-- Portfolio Return: -12.4%
-- Max Drawdown: -18.7%
+- Portfolio Return: ${profile.risk === 'Conservative' ? '-6.4%' : profile.risk === 'Balanced' ? '-12.4%' : '-18.9%'}
+- Max Drawdown: ${profile.risk === 'Conservative' ? '-12.7%' : profile.risk === 'Balanced' ? '-18.7%' : '-25.3%'}
 
-**Recession Scenario:**
-- Portfolio Return: -8.9%
-- Defensive assets provide 15% downside protection
+**${profile.investmentGoal} Focused Scenario:**
+- Portfolio Return: ${profile.investmentGoal === 'Preservation' ? '-2.9%' : profile.investmentGoal === 'Growth' ? '+14.8%' : '+8.2%'}
+- ${profile.risk === 'Conservative' ? 'Capital preservation' : 'Defensive assets'} provide ${profile.risk === 'Conservative' ? '25%' : '15%'} downside protection
 
-Would you like me to test additional scenarios or adjust parameters?`;
+**Analysis for ${profile.money} Portfolio:**
+These scenarios are calibrated for your ${profile.risk.toLowerCase()} risk tolerance and ${profile.investmentGoal.toLowerCase()} objectives.
+
+Would you like me to test additional scenarios or adjust parameters specific to your investment profile?`;
     }
 
-    return `${portfolioContext}
+    return `${profileContext}
 
-I understand you're asking about "${message}". Based on current market conditions and your portfolio profile, I can help you with:
+**Wealth Manager Advisory for ${profile.name}:**
 
-🔍 **Available Analysis:**
-- Portfolio optimization and rebalancing
-- Risk assessment and stress testing
-- Scenario planning and simulations
-- Market outlook and recommendations
+I understand you're asking about "${message}". Based on your ${profile.risk.toLowerCase()} risk profile and ${profile.investmentGoal.toLowerCase()} objectives, I can provide personalized guidance on:
 
-📊 **Current Market Insights:**
-- VIX at 18.5 (moderate volatility)
-- 10Y Treasury at 4.2%
-- S&P 500 P/E ratio: 21.3x
+🔍 **Available Wealth Management Services:**
+- Portfolio optimization tailored to your ${profile.money} portfolio
+- Risk assessment specific to ${profile.risk.toLowerCase()} investors
+- Scenario planning for ${profile.investmentGoal.toLowerCase()} goals
+- Market outlook and recommendations for your preferred ${profile.assetClasses.join(', ')} asset classes
+
+📊 **Current Market Insights (Relevant to Your Profile):**
+- VIX at 18.5 (${profile.risk === 'Conservative' ? 'moderate volatility may concern conservative investors' : profile.risk === 'Balanced' ? 'moderate volatility aligns with balanced approach' : 'moderate volatility creates opportunities for aggressive investors'})
+- 10Y Treasury at 4.2% (${profile.assetClasses.includes('Bonds') ? 'favorable for your bond allocation' : 'consider fixed income addition'})
+- S&P 500 P/E ratio: 21.3x (${profile.assetClasses.includes('Stocks') ? 'fair valuation for your equity positions' : 'monitor for potential equity entry'})
+
+💼 **Personalized Next Steps:**
+Given your ${profile.money} portfolio and ${profile.investmentGoal.toLowerCase()} goals, I recommend we focus on strategies that align with your ${profile.risk.toLowerCase()} risk tolerance.
 
 Feel free to upload documents or ask specific questions about your investments!`;
   };
@@ -296,8 +348,8 @@ Feel free to upload documents or ask specific questions about your investments!`
         <div className="mb-8">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">AI Financial Advisor</h1>
-              <p className="text-gray-600">Get intelligent portfolio insights and investment guidance</p>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">💼 AI Wealth Manager</h1>
+              <p className="text-gray-600">Personalized investment recommendations and portfolio guidance for <strong>{currentProfile.name}</strong></p>
             </div>
             <div className="flex gap-3">
               <button
@@ -317,41 +369,76 @@ Feel free to upload documents or ask specific questions about your investments!`
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          {/* Simulation Tools Sidebar */}
-          <div className="lg:col-span-1">
+          {/* Profile & Simulation Tools Sidebar */}
+          <div className="lg:col-span-1 space-y-6">
+            {/* Current Profile Display */}
             <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-            <h2 className="text-xl font-semibold mb-4">Quick Simulations</h2>
+              <h2 className="text-lg font-semibold mb-4 text-blue-600">👤 Active Client Profile</h2>
+              <div className="space-y-3">
+                <div className="bg-blue-50 p-3 rounded-lg">
+                  <div className="text-sm font-medium text-blue-800">{currentProfile.name}</div>
+                  <div className="text-xs text-blue-600 mt-1">Portfolio: {currentProfile.money}</div>
+                </div>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Risk Level:</span>
+                    <span className={`font-medium ${
+                      currentProfile.risk === 'Conservative' ? 'text-green-600' :
+                      currentProfile.risk === 'Balanced' ? 'text-yellow-600' : 'text-red-600'
+                    }`}>{currentProfile.risk}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Goal:</span>
+                    <span className="font-medium text-gray-900">{currentProfile.investmentGoal}</span>
+                  </div>
+                  <div>
+                    <span className="text-gray-600 text-xs">Asset Classes:</span>
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      {currentProfile.assetClasses.map((asset, index) => (
+                        <span key={index} className="text-xs bg-gray-100 px-2 py-1 rounded">
+                          {asset}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Simulation Tools */}
+            <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+            <h2 className="text-xl font-semibold mb-4">💼 Wealth Manager Tools</h2>
             <div className="space-y-3">
               <button
-                onClick={() => setCurrentMessage('Run a portfolio optimization scenario')}
+                onClick={() => setCurrentMessage(`Provide personalized portfolio optimization recommendations for my ${currentProfile.name} profile`)}
                 className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <div className="text-sm font-medium">📈 Portfolio Optimization</div>
-                <div className="text-xs text-gray-500 mt-1">Optimize asset allocation</div>
+                <div className="text-xs text-gray-500 mt-1">Optimize allocation for {currentProfile.risk.toLowerCase()} profile</div>
               </button>
               
               <button
-                onClick={() => setCurrentMessage('Perform a comprehensive risk assessment')}
+                onClick={() => setCurrentMessage(`Perform comprehensive risk assessment for my ${currentProfile.money} portfolio`)}
                 className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <div className="text-sm font-medium">⚠️ Risk Assessment</div>
-                <div className="text-xs text-gray-500 mt-1">Analyze portfolio risks</div>
+                <div className="text-xs text-gray-500 mt-1">Analyze risks for {currentProfile.investmentGoal.toLowerCase()} goals</div>
               </button>
               
               <button
-                onClick={() => setCurrentMessage('Run market stress test scenarios')}
+                onClick={() => setCurrentMessage(`Run stress test scenarios tailored to ${currentProfile.risk.toLowerCase()} risk tolerance`)}
                 className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <div className="text-sm font-medium">🔄 Stress Testing</div>
-                <div className="text-xs text-gray-500 mt-1">Test market scenarios</div>
+                <div className="text-xs text-gray-500 mt-1">Test scenarios for {currentProfile.risk.toLowerCase()} investors</div>
               </button>
               
               <button
-                onClick={() => setCurrentMessage('Show retirement planning projections')}
+                onClick={() => setCurrentMessage(`Show retirement planning projections for ${currentProfile.money} portfolio`)}
                 className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
               >
-                <div className="text-sm font-medium">🎯 Retirement Planning</div>
-                <div className="text-xs text-gray-500 mt-1">Long-term projections</div>
+                <div className="text-sm font-medium">🎯 Wealth Planning</div>
+                <div className="text-xs text-gray-500 mt-1">Long-term projections for {currentProfile.investmentGoal.toLowerCase()}</div>
               </button>
             </div>
 
@@ -388,12 +475,12 @@ Feel free to upload documents or ask specific questions about your investments!`
             <div className="bg-gray-50 px-6 py-4 border-b">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
-                  AI
+                  💼
                 </div>
                 <div>
-                  <h3 className="font-semibold">Financial Advisor AI</h3>
+                  <h3 className="font-semibold">AI Wealth Manager</h3>
                   <p className="text-sm text-gray-600">
-                    {isTyping ? 'Typing...' : 'Online • Ready to help'}
+                    {isTyping ? 'Analyzing your profile...' : `Advising ${currentProfile.name} • Ready to help`}
                   </p>
                 </div>
               </div>

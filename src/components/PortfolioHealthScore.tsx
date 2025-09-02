@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useProfile } from '@/hooks/useProfile';
 
 interface MetricData {
   name: string;
@@ -16,46 +17,118 @@ interface MetricData {
 
 export default function PortfolioHealthScore() {
   const [showTooltip, setShowTooltip] = useState<string | null>(null);
+  const { currentProfile } = useProfile();
   
-  const overallScore = 78;
-  const previousScore = 74;
-  const scoreChange = overallScore - previousScore;
-
-  const metrics: MetricData[] = [
-    {
-      name: "Diversification Index",
-      value: 82,
-      maxValue: 100,
-      description: "Measures how well your portfolio is spread across different asset classes, sectors, and geographies to reduce risk.",
-      suggestion: "Consider adding emerging market exposure to improve geographic diversification.",
-      trend: {
-        direction: 'up',
-        percentage: 3.2
-      }
-    },
-    {
-      name: "Risk-Return Ratio",
-      value: 75,
-      maxValue: 100,
-      description: "Evaluates the balance between potential returns and the level of risk taken. Higher scores indicate better risk-adjusted returns.",
-      suggestion: "Portfolio is well-balanced. Consider small allocation to alternative investments.",
-      trend: {
-        direction: 'up',
-        percentage: 1.8
-      }
-    },
-    {
-      name: "Cash Allocation",
-      value: 68,
-      maxValue: 100,
-      description: "Assesses whether your cash position is optimal for your investment strategy and market conditions.",
-      suggestion: "Current 18% cash allocation is high. Consider deploying excess cash into bond ladder strategy.",
-      trend: {
-        direction: 'down',
-        percentage: 5.4
-      }
+  // Generate profile-specific health scores
+  const getHealthScores = () => {
+    switch (currentProfile.risk) {
+      case 'Conservative':
+        return {
+          overallScore: 85,
+          previousScore: 82,
+          metrics: [
+            {
+              name: "Risk Management",
+              value: 92,
+              maxValue: 100,
+              description: "How well your portfolio manages downside risk through diversification and stable investments.",
+              suggestion: "Excellent risk management. Consider minor allocation to growth assets.",
+              trend: { direction: 'up' as const, percentage: 2.1 }
+            },
+            {
+              name: "Income Stability",
+              value: 88,
+              maxValue: 100,
+              description: "Consistency and reliability of income generation from your portfolio.",
+              suggestion: "Strong income focus. Consider dividend growth opportunities.",
+              trend: { direction: 'up' as const, percentage: 1.5 }
+            },
+            {
+              name: "Liquidity Position",
+              value: 75,
+              maxValue: 100,
+              description: "Ability to access funds when needed without significant loss.",
+              suggestion: "Good liquidity. Consider reducing excess cash position slightly.",
+              trend: { direction: 'stable' as const, percentage: 0.2 }
+            }
+          ]
+        };
+        
+      case 'Balanced':
+        return {
+          overallScore: 78,
+          previousScore: 74,
+          metrics: [
+            {
+              name: "Diversification Index",
+              value: 82,
+              maxValue: 100,
+              description: "Measures how well your portfolio is spread across different asset classes, sectors, and geographies to reduce risk.",
+              suggestion: "Consider adding emerging market exposure to improve geographic diversification.",
+              trend: { direction: 'up' as const, percentage: 3.2 }
+            },
+            {
+              name: "Risk-Return Ratio",
+              value: 75,
+              maxValue: 100,
+              description: "Evaluates the balance between potential returns and the level of risk taken. Higher scores indicate better risk-adjusted returns.",
+              suggestion: "Portfolio is well-balanced. Consider small allocation to alternative investments.",
+              trend: { direction: 'up' as const, percentage: 1.8 }
+            },
+            {
+              name: "Asset Allocation Balance",
+              value: 68,
+              maxValue: 100,
+              description: "Assesses whether your asset allocation aligns with your risk profile and investment goals.",
+              suggestion: "Real estate allocation could be optimized. Consider increasing REIT exposure.",
+              trend: { direction: 'down' as const, percentage: 2.1 }
+            }
+          ]
+        };
+        
+      case 'Aggressive':
+        return {
+          overallScore: 72,
+          previousScore: 69,
+          metrics: [
+            {
+              name: "Growth Potential",
+              value: 89,
+              maxValue: 100,
+              description: "Portfolio's potential for capital appreciation and long-term growth.",
+              suggestion: "Excellent growth positioning. Monitor concentration risk in high-growth sectors.",
+              trend: { direction: 'up' as const, percentage: 4.2 }
+            },
+            {
+              name: "Volatility Management",
+              value: 65,
+              maxValue: 100,
+              description: "How well the portfolio manages short-term price fluctuations while maintaining growth focus.",
+              suggestion: "High volatility expected with aggressive strategy. Consider adding some stabilizing assets.",
+              trend: { direction: 'down' as const, percentage: 1.8 }
+            },
+            {
+              name: "Alternative Exposure",
+              value: 78,
+              maxValue: 100,
+              description: "Allocation to alternative investments that can provide uncorrelated returns.",
+              suggestion: "Good alternative allocation. Consider increasing private equity exposure.",
+              trend: { direction: 'up' as const, percentage: 2.5 }
+            }
+          ]
+        };
+        
+      default:
+        return {
+          overallScore: 78,
+          previousScore: 74,
+          metrics: []
+        };
     }
-  ];
+  };
+
+  const { overallScore, previousScore, metrics } = getHealthScores();
+  const scoreChange = overallScore - previousScore;
 
   const getScoreColor = (score: number) => {
     if (score >= 80) return 'text-green-600';

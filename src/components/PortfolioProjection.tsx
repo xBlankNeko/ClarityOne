@@ -1,45 +1,7 @@
 'use client';
 
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-
-const projectionData = [
-  {
-    year: '2023',
-    capitalBase: 8500000,
-    yieldGrowth: 850000,
-    capitalAppreciation: 650000,
-  },
-  {
-    year: '2024',
-    capitalBase: 9200000,
-    yieldGrowth: 920000,
-    capitalAppreciation: 780000,
-  },
-  {
-    year: '2025',
-    capitalBase: 9800000,
-    yieldGrowth: 980000,
-    capitalAppreciation: 920000,
-  },
-  {
-    year: '2026',
-    capitalBase: 10500000,
-    yieldGrowth: 1050000,
-    capitalAppreciation: 1100000,
-  },
-  {
-    year: '2027',
-    capitalBase: 11200000,
-    yieldGrowth: 1120000,
-    capitalAppreciation: 1300000,
-  },
-  {
-    year: '2028',
-    capitalBase: 11900000,
-    yieldGrowth: 1190000,
-    capitalAppreciation: 1550000,
-  },
-];
+import { useProfile } from '@/hooks/useProfile';
 
 const formatCurrency = (value: number) => {
   return new Intl.NumberFormat('en-US', {
@@ -80,6 +42,47 @@ const CustomTooltip = ({ active, payload, label }: {
 };
 
 export default function PortfolioProjection() {
+  const { currentProfile } = useProfile();
+
+  // Generate profile-specific projection data
+  const getProjectionData = () => {
+    const baseValue = parseFloat(currentProfile.money.replace(/[$,]/g, ''));
+    
+    // Different growth rates based on risk profile
+    let annualGrowthRate;
+    switch (currentProfile.risk) {
+      case 'Conservative':
+        annualGrowthRate = 0.06; // 6% annual growth
+        break;
+      case 'Balanced':
+        annualGrowthRate = 0.08; // 8% annual growth
+        break;
+      case 'Aggressive':
+        annualGrowthRate = 0.12; // 12% annual growth
+        break;
+      default:
+        annualGrowthRate = 0.08;
+    }
+
+    const projectionData = [];
+    for (let i = 0; i < 6; i++) {
+      const year = (2023 + i).toString();
+      const capitalBase = Math.round(baseValue * Math.pow(1 + annualGrowthRate, i));
+      const yieldGrowth = Math.round(capitalBase * 0.08); // 8% yield
+      const capitalAppreciation = Math.round(capitalBase * (annualGrowthRate * 0.6)); // 60% of growth from appreciation
+      
+      projectionData.push({
+        year,
+        capitalBase,
+        yieldGrowth,
+        capitalAppreciation,
+      });
+    }
+    
+    return projectionData;
+  };
+
+  const projectionData = getProjectionData();
   return (
     <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 h-96">
       <div className="flex items-center justify-between mb-6">

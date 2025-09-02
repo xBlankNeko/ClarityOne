@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useProfile } from '@/hooks/useProfile';
 
 interface WatchItem {
   id: number;
@@ -18,83 +19,191 @@ interface WatchItem {
 export default function PortfolioWatch() {
   const [activeTab, setActiveTab] = useState<'opportunities' | 'risks'>('opportunities');
   const [selectedItem, setSelectedItem] = useState<number | null>(null);
+  const { currentProfile } = useProfile();
 
-  const watchItems: WatchItem[] = [
-    // Opportunities
-    {
-      id: 1,
-      type: 'opportunity',
-      title: 'Sector Rotation Signal',
-      description: 'Healthcare sector showing strong momentum, tech showing signs of cooling',
-      severity: 'medium',
-      status: 'new',
-      impact: 'Potential 8-12% gains in 6 months',
-      timeline: '2-3 weeks optimal entry',
-      actionRequired: true,
-      details: 'Healthcare stocks have outperformed by 15% this quarter. Consider rotating 10-15% of tech holdings into healthcare ETFs or individual healthcare stocks.'
-    },
-    {
-      id: 2,
-      type: 'opportunity',
-      title: 'Dividend Capture Strategy',
-      description: 'Multiple high-yield stocks approaching ex-dividend dates',
-      severity: 'low',
-      status: 'ongoing',
-      impact: '2.5-3.2% additional yield',
-      timeline: 'Next 30 days',
-      actionRequired: false,
-      details: 'Several blue-chip stocks in your watchlist are approaching ex-dividend dates. This presents an opportunity for dividend capture while maintaining portfolio quality.'
-    },
-    {
-      id: 3,
-      type: 'opportunity',
-      title: 'Currency Hedge Adjustment',
-      description: 'USD strengthening against EUR, optimal hedging window',
-      severity: 'medium',
-      status: 'new',
-      impact: 'Protect 5-8% of international gains',
-      timeline: 'Next 14 days',
-      actionRequired: true,
-      details: 'The USD has strengthened 4% against EUR in the past month. Consider adjusting currency hedges on international positions to lock in gains.'
-    },
-    // Risks
-    {
-      id: 4,
-      type: 'risk',
-      title: 'Concentration Risk - Tech Sector',
-      description: 'Tech allocation has grown to 35% of portfolio, exceeding target allocation',
-      severity: 'high',
-      status: 'ongoing',
-      impact: 'Increased volatility, potential 15-20% drawdown risk',
-      timeline: 'Address within 30 days',
-      actionRequired: true,
-      details: 'Technology sector allocation has grown organically due to strong performance but now exceeds target allocation by 10%. This increases portfolio volatility and concentration risk.'
-    },
-    {
-      id: 5,
-      type: 'risk',
-      title: 'Interest Rate Sensitivity',
-      description: 'Portfolio duration exposure higher than benchmark due to bond positions',
-      severity: 'medium',
-      status: 'new',
-      impact: 'Potential 8-12% loss if rates rise 1%',
-      timeline: 'Monitor over next quarter',
-      actionRequired: false,
-      details: 'Current bond portfolio has an average duration of 7.2 years, which is higher than the benchmark. Rising interest rates could negatively impact these positions.'
-    },
-    {
-      id: 6,
-      type: 'risk',
-      title: 'Liquidity Concerns',
-      description: 'Some alternative investments showing reduced liquidity',
-      severity: 'low',
-      status: 'resolved',
-      impact: 'Potential exit difficulty for 5% of portfolio',
-      timeline: 'Resolved - positions reduced',
-      actionRequired: false,
-      details: 'Alternative investment positions in private equity and hedge funds were showing reduced liquidity. Positions have been reduced to manageable levels.'
+  // Generate profile-specific watch items
+  const getWatchItems = (): WatchItem[] => {
+    switch (currentProfile.risk) {
+      case 'Conservative':
+        return [
+          // Opportunities for Conservative
+          {
+            id: 1,
+            type: 'opportunity',
+            title: 'Treasury Bill Ladder Extension',
+            description: 'Current treasury bills maturing, opportunity to extend ladder',
+            severity: 'medium',
+            status: 'new',
+            impact: 'Lock in current favorable rates',
+            timeline: 'Next 14 days',
+            actionRequired: true,
+            details: 'Several treasury positions are maturing in the next two weeks. Current rates remain favorable for extending the ladder strategy.'
+          },
+          {
+            id: 2,
+            type: 'opportunity',
+            title: 'Dividend Growth Stock Entry',
+            description: 'High-quality dividend growth stocks at attractive valuations',
+            severity: 'low',
+            status: 'ongoing',
+            impact: 'Increase income by 0.5-1.0%',
+            timeline: 'Next 30 days',
+            actionRequired: false,
+            details: 'Several dividend aristocrats have pulled back to attractive entry points while maintaining strong fundamentals.'
+          },
+          // Risks for Conservative
+          {
+            id: 3,
+            type: 'risk',
+            title: 'Cash Drag on Returns',
+            description: 'High cash allocation reducing overall portfolio returns',
+            severity: 'medium',
+            status: 'ongoing',
+            impact: 'Opportunity cost of 2-3% annually',
+            timeline: 'Should address within 60 days',
+            actionRequired: true,
+            details: 'Cash allocation is higher than optimal for current interest rate environment. Consider deploying into short-term bonds or CDs.'
+          },
+          {
+            id: 4,
+            type: 'risk',
+            title: 'Inflation Protection Gap',
+            description: 'Limited exposure to inflation-protected securities',
+            severity: 'low',
+            status: 'new',
+            impact: 'Potential purchasing power erosion',
+            timeline: 'Monitor over next quarter',
+            actionRequired: false,
+            details: 'Portfolio may benefit from small allocation to TIPS or I-bonds for inflation protection.'
+          }
+        ];
+        
+      case 'Balanced':
+        return [
+          // Opportunities for Balanced
+          {
+            id: 1,
+            type: 'opportunity',
+            title: 'Sector Rotation Signal',
+            description: 'Healthcare sector showing strong momentum, tech showing signs of cooling',
+            severity: 'medium',
+            status: 'new',
+            impact: 'Potential 8-12% gains in 6 months',
+            timeline: '2-3 weeks optimal entry',
+            actionRequired: true,
+            details: 'Healthcare stocks have outperformed by 15% this quarter. Consider rotating 10-15% of tech holdings into healthcare ETFs or individual healthcare stocks.'
+          },
+          {
+            id: 2,
+            type: 'opportunity',
+            title: 'Real Estate Market Entry',
+            description: 'Commercial real estate showing signs of recovery',
+            severity: 'medium',
+            status: 'ongoing',
+            impact: 'Diversification and income potential',
+            timeline: 'Next 45 days',
+            actionRequired: false,
+            details: 'REIT valuations have stabilized and commercial real estate fundamentals are improving.'
+          },
+          // Risks for Balanced
+          {
+            id: 3,
+            type: 'risk',
+            title: 'Crypto Volatility Exposure',
+            description: 'Cryptocurrency positions showing increased volatility',
+            severity: 'medium',
+            status: 'ongoing',
+            impact: 'Portfolio volatility increase of 15-20%',
+            timeline: 'Monitor closely',
+            actionRequired: false,
+            details: 'Crypto allocation is within target range but showing elevated volatility. Consider DCA strategy for new positions.'
+          },
+          {
+            id: 4,
+            type: 'risk',
+            title: 'Geographic Concentration',
+            description: 'Heavy weighting in US markets, limited international exposure',
+            severity: 'low',
+            status: 'ongoing',
+            impact: 'Reduced diversification benefits',
+            timeline: 'Address over next quarter',
+            actionRequired: false,
+            details: 'Portfolio is over-allocated to US markets. Consider increasing international and emerging market exposure.'
+          }
+        ];
+        
+      case 'Aggressive':
+        return [
+          // Opportunities for Aggressive
+          {
+            id: 1,
+            type: 'opportunity',
+            title: 'Private Equity Co-Investment',
+            description: 'Exclusive co-investment opportunity in growth-stage company',
+            severity: 'high',
+            status: 'new',
+            impact: 'Potential 3-5x returns over 5 years',
+            timeline: 'Decision needed within 7 days',
+            actionRequired: true,
+            details: 'Direct investment opportunity alongside established PE firm in high-growth technology company with strong fundamentals.'
+          },
+          {
+            id: 2,
+            type: 'opportunity',
+            title: 'DeFi Protocol Staking',
+            description: 'High-yield staking opportunities in established DeFi protocols',
+            severity: 'high',
+            status: 'ongoing',
+            impact: 'Potential 15-25% APY',
+            timeline: 'Next 30 days',
+            actionRequired: false,
+            details: 'Several established DeFi protocols offering attractive staking yields with manageable smart contract risk.'
+          },
+          // Risks for Aggressive
+          {
+            id: 3,
+            type: 'risk',
+            title: 'Concentration Risk - Growth Stocks',
+            description: 'High concentration in growth stocks creates volatility risk',
+            severity: 'high',
+            status: 'ongoing',
+            impact: 'Potential 25-40% drawdown in market stress',
+            timeline: 'Address within 30 days',
+            actionRequired: true,
+            details: 'Growth stock allocation exceeds target by 15%. Consider taking some profits and diversifying into value or defensive positions.'
+          },
+          {
+            id: 4,
+            type: 'risk',
+            title: 'Crypto Regulatory Overhang',
+            description: 'Regulatory uncertainty affecting crypto positions',
+            severity: 'medium',
+            status: 'ongoing',
+            impact: 'Potential 20-50% impact on crypto holdings',
+            timeline: 'Monitor developments',
+            actionRequired: false,
+            details: 'Ongoing regulatory discussions may impact crypto valuations. Stay informed on policy developments and consider position sizing.'
+          },
+          {
+            id: 5,
+            type: 'risk',
+            title: 'Alternative Investment Liquidity',
+            description: 'High allocation to illiquid alternative investments',
+            severity: 'medium',
+            status: 'new',
+            impact: 'Limited access to 40% of portfolio',
+            timeline: 'Long-term consideration',
+            actionRequired: false,
+            details: 'Alternative investments provide return potential but limit portfolio liquidity. Ensure adequate liquid reserves.'
+          }
+        ];
+        
+      default:
+        return [];
     }
-  ];
+  };
+
+  const watchItems = getWatchItems();
 
   const opportunities = watchItems.filter(item => item.type === 'opportunity');
   const risks = watchItems.filter(item => item.type === 'risk');

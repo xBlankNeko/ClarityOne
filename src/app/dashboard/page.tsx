@@ -4,7 +4,6 @@ import PortfolioProjection from "@/components/PortfolioProjection";
 import SmartSuggestions from "@/components/SmartSuggestions";
 import RecentActivity from "@/components/RecentActivity";
 import PortfolioAllocation from "@/components/PortfolioAllocation";
-import ProfileBanner from "@/components/ProfileBanner";
 
 export const metadata: Metadata = {
   title: "Dashboard - ClarityOne",
@@ -20,9 +19,6 @@ export default function Dashboard() {
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
           <p className="text-gray-600">Monitor your portfolio performance and get personalized insights</p>
         </div>
-
-        {/* Profile Banner */}
-        <ProfileBanner />
 
         {/* Stat Cards */}
         <StatCards />

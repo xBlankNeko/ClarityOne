@@ -91,6 +91,116 @@ function generateContextAwareMockResponse(userMessage: string, systemContext: st
   const profileInfo = extractProfileInfo(systemContext);
   const preferencesInfo = extractPreferencesInfo(systemContext);
   
+  const lowerMessage = userMessage.toLowerCase();
+  
+  // Check if the message should return chart data
+  if (lowerMessage.includes('portfolio') || lowerMessage.includes('allocation') || lowerMessage.includes('optimization')) {
+    // Return structured response with charts for portfolio allocation
+    const equityPercentage = profileInfo.riskLevel === 'conservative' ? 50 : 
+                             profileInfo.riskLevel === 'balanced' ? 65 : 75;
+    const bondsPercentage = profileInfo.riskLevel === 'conservative' ? 40 : 
+                           profileInfo.riskLevel === 'balanced' ? 25 : 15;
+    const alternativesPercentage = 10;
+    
+    const chartResponse = {
+      summary: `**Client Profile: ${profileInfo.portfolioValue || 'Portfolio'}**
+
+**Wealth Manager Portfolio Allocation Strategy:**
+
+Based on your ${profileInfo.riskLevel} risk tolerance and investment objectives, I've created visual portfolio recommendations below.
+
+🎯 **Optimal Allocation:**
+- Equities: ${equityPercentage}% (aligned with ${profileInfo.riskLevel} approach)
+- Fixed Income: ${bondsPercentage}%
+- Alternatives: ${alternativesPercentage}%
+
+📈 **Expected Performance:**
+- Annual Return: ${profileInfo.riskLevel === 'conservative' ? '6.5% - 8.2%' : profileInfo.riskLevel === 'balanced' ? '8.5% - 11.2%' : '10.5% - 14.5%'}
+- Volatility: ${profileInfo.riskLevel === 'conservative' ? '8-12%' : profileInfo.riskLevel === 'balanced' ? '12-15%' : '16-20%'}
+- Sharpe Ratio: ${profileInfo.riskLevel === 'conservative' ? '0.65' : profileInfo.riskLevel === 'balanced' ? '0.75' : '0.70'}
+
+This allocation prioritizes your investment goals while respecting your ${profileInfo.riskLevel} risk profile.`,
+      charts: [
+        {
+          type: 'pie',
+          title: 'Recommended Portfolio Allocation',
+          data: [
+            { name: 'Equities', value: equityPercentage },
+            { name: 'Fixed Income', value: bondsPercentage },
+            { name: 'Alternatives', value: alternativesPercentage }
+          ],
+          colors: ['#2563eb', '#10b981', '#f59e0b']
+        },
+        {
+          type: 'bar',
+          title: 'Expected Annual Returns by Asset Class',
+          data: [
+            { name: 'Equities', value: profileInfo.riskLevel === 'conservative' ? 7.5 : profileInfo.riskLevel === 'balanced' ? 9.8 : 12.5 },
+            { name: 'Fixed Income', value: profileInfo.riskLevel === 'conservative' ? 4.2 : profileInfo.riskLevel === 'balanced' ? 4.8 : 5.2 },
+            { name: 'Alternatives', value: profileInfo.riskLevel === 'conservative' ? 6.8 : profileInfo.riskLevel === 'balanced' ? 8.5 : 10.2 }
+          ],
+          colors: ['#2563eb', '#10b981', '#f59e0b']
+        }
+      ]
+    };
+    
+    return JSON.stringify(chartResponse);
+  }
+  
+  if (lowerMessage.includes('simulation') || lowerMessage.includes('scenario') || lowerMessage.includes('stress') || lowerMessage.includes('compare')) {
+    // Return structured response with charts for scenario analysis
+    const bullReturn = profileInfo.riskLevel === 'conservative' ? 12.8 : profileInfo.riskLevel === 'balanced' ? 16.8 : 22.4;
+    const bearReturn = profileInfo.riskLevel === 'conservative' ? -6.4 : profileInfo.riskLevel === 'balanced' ? -12.4 : -18.9;
+    const normalReturn = profileInfo.riskLevel === 'conservative' ? 7.2 : profileInfo.riskLevel === 'balanced' ? 9.8 : 12.5;
+    
+    const chartResponse = {
+      summary: `**Client Profile: ${profileInfo.portfolioValue || 'Portfolio'}**
+
+**Wealth Manager Scenario Simulation:**
+
+🎯 **Personalized Scenario Analysis Results:**
+
+I've analyzed multiple market scenarios for your portfolio. The visualizations below show potential outcomes under different market conditions.
+
+**Bull Market Scenario (+20% equities):**
+- Portfolio Return: +${bullReturn}%
+- Max Drawdown: ${profileInfo.riskLevel === 'conservative' ? '-5.2%' : profileInfo.riskLevel === 'balanced' ? '-8.2%' : '-12.7%'}
+
+**Bear Market Scenario (-30% equities):**
+- Portfolio Return: ${bearReturn}%
+- Recovery Time: ${profileInfo.riskLevel === 'conservative' ? '18 months' : profileInfo.riskLevel === 'balanced' ? '24 months' : '30 months'}
+
+**Analysis:**
+These scenarios are calibrated for your ${profileInfo.riskLevel} risk tolerance and investment objectives.`,
+      charts: [
+        {
+          type: 'bar',
+          title: 'Portfolio Performance Under Different Market Scenarios',
+          data: [
+            { name: 'Bull Market', value: bullReturn },
+            { name: 'Normal Market', value: normalReturn },
+            { name: 'Bear Market', value: Math.abs(bearReturn) },
+          ],
+          colors: ['#10b981', '#2563eb', '#ef4444']
+        },
+        {
+          type: 'line',
+          title: '5-Year Portfolio Value Projection ($000s)',
+          data: [
+            { name: 'Year 1', value: 1000 },
+            { name: 'Year 2', value: 1000 * (1 + normalReturn/100) },
+            { name: 'Year 3', value: 1000 * Math.pow(1 + normalReturn/100, 2) },
+            { name: 'Year 4', value: 1000 * Math.pow(1 + normalReturn/100, 3) },
+            { name: 'Year 5', value: 1000 * Math.pow(1 + normalReturn/100, 4) }
+          ],
+          colors: ['#8b5cf6']
+        }
+      ]
+    };
+    
+    return JSON.stringify(chartResponse);
+  }
+  
   // Generate a response that acknowledges the user's message and incorporates context
   let response = `**Investment Advisory Response**\n\n`;
   

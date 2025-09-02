@@ -6,6 +6,8 @@ import Toast from '@/components/ui/Toast';
 import { useToast } from '@/hooks/useToast';
 import { getSelectedProfile, generateProfileContext } from '@/utils/profileManagement';
 import { generateFinancialAdvice, OpenRouterMessage } from '@/utils/openrouter';
+import { extractPreferences, updateAccumulatedPreferences, generatePreferencesContext } from '@/utils/preferenceAccumulator';
+import { generatePortfolioContext } from '@/utils/portfolioCustomization';
 
 interface ChatMessage {
   id: string;
@@ -101,12 +103,27 @@ export default function Simulator() {
     setIsTyping(true);
 
     try {
-      // Get current profile context for personalized recommendations
+      // Extract and accumulate preferences from user message
+      const preferences = extractPreferences(messageToSend);
+      if (preferences.length > 0) {
+        updateAccumulatedPreferences(preferences);
+      }
+
+      // Get comprehensive context for personalized recommendations
       const profileContext = generateProfileContext();
+      const portfolioContext = generatePortfolioContext();
+      const preferencesContext = generatePreferencesContext();
       
-      // Build conversation history for context (last 5 messages)
+      // Combine all context into a comprehensive profile for the AI
+      const combinedContext = `${profileContext}
+
+${portfolioContext}
+
+${preferencesContext}`;
+
+      // Build conversation history for context (last 8 messages for better context)
       const conversationHistory: OpenRouterMessage[] = messages
-        .slice(-5)
+        .slice(-8)
         .map(msg => ({
           role: msg.type === 'user' ? 'user' as const : 'assistant' as const,
           content: msg.content
@@ -118,10 +135,10 @@ export default function Simulator() {
         userMessageWithFiles = `${messageToSend}\n\n[User uploaded ${filesToProcess.length} file(s): ${filesToProcess.map(f => f.name).join(', ')}. Please analyze and provide insights based on these documents in the context of their portfolio and investment profile.]`;
       }
 
-      // Call OpenRouter API with profile context
+      // Call OpenRouter API with comprehensive context
       const aiResponseContent = await generateFinancialAdvice(
         userMessageWithFiles,
-        profileContext,
+        combinedContext,
         conversationHistory
       );
 

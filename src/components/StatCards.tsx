@@ -44,15 +44,15 @@ export default function StatCards() {
     let monthlyReturn, netProfit;
     
     switch (currentProfile.id) {
-      case 'profile1': // Conservative - $1.2M
+      case 'profile1': // James - Conservative - $1.2M
         monthlyReturn = '+1.8%';
         netProfit = '+$156,240';
         break;
-      case 'profile2': // Balanced - $2.8M  
+      case 'profile2': // Amelia - Balanced - $2.8M  
         monthlyReturn = '+2.4%';
         netProfit = '+$485,320';
         break;
-      case 'profile3': // Aggressive - $4.6M
+      case 'profile3': // Alicia - Aggressive - $4.6M
         monthlyReturn = '+3.2%';
         netProfit = '+$892,150';
         break;

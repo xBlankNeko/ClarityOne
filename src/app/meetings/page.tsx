@@ -141,56 +141,56 @@ export default function Meetings() {
   const completedMeetings = meetings.filter(m => m.status === 'completed');
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 p-4 lg:p-6">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Meetings</h1>
-          <p className="text-gray-600">Manage your appointments and meeting schedules</p>
+        {/* Header - responsive typography */}
+        <div className="mb-6 lg:mb-8">
+          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">Meetings</h1>
+          <p className="text-sm lg:text-base text-gray-600">Manage your appointments and meeting schedules</p>
         </div>
 
-        {/* Current Profile Info */}
+        {/* Current Profile Info - responsive layout */}
         <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center space-x-3">
-              <div className="bg-blue-100 rounded-full p-2">
+              <div className="bg-blue-100 rounded-full p-2 flex-shrink-0">
                 <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               </div>
-              <div>
-                <h3 className="font-semibold text-blue-900">Active Profile: {currentProfile.name}</h3>
-                <p className="text-sm text-blue-700">
+              <div className="min-w-0 flex-1">
+                <h3 className="font-semibold text-blue-900 text-sm lg:text-base">Active Profile: {currentProfile.name}</h3>
+                <p className="text-xs lg:text-sm text-blue-700 break-words">
                   {currentProfile.money} • {currentProfile.risk} Risk • {currentProfile.investmentGoal}
                 </p>
               </div>
             </div>
             <Link 
               href="/clientprofiles"
-              className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+              className="text-blue-600 hover:text-blue-800 text-sm font-medium whitespace-nowrap"
             >
               Switch Profile →
             </Link>
           </div>
         </div>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6 mb-6 lg:mb-8">
         {/* Upcoming Meetings */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-md border border-gray-100">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-semibold">Upcoming Meetings</h2>
-            <div className="flex items-center gap-3">
+        <div className="lg:col-span-2 bg-white p-4 lg:p-6 rounded-xl shadow-md border border-gray-100">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+            <h2 className="text-lg lg:text-xl font-semibold">Upcoming Meetings</h2>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:gap-3">
               <button 
                 onClick={() => showInfo('Request Meeting functionality coming soon')}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
+                className="px-3 lg:px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center gap-2 text-sm lg:text-base"
               >
-                📝 Request Meeting
+                📝 <span className="hidden sm:inline">Request Meeting</span><span className="sm:hidden">Request</span>
               </button>
               <button 
                 onClick={() => setShowCalendarModal(true)}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+                className="px-3 lg:px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-sm lg:text-base"
               >
-                📅 Open Calendar
+                📅 <span className="hidden sm:inline">Open Calendar</span><span className="sm:hidden">Calendar</span>
               </button>
             </div>
           </div>

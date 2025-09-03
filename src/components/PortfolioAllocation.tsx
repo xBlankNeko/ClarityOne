@@ -209,40 +209,42 @@ export default function PortfolioAllocation() {
     : allocationData;
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h3 className="text-xl font-semibold text-gray-900">Portfolio Allocation</h3>
+    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-4 lg:p-6">
+      {/* Responsive header layout - stacks on mobile, side-by-side on desktop */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 lg:mb-6">
+        <div className="min-w-0 flex-1">
+          <h3 className="text-lg lg:text-xl font-semibold text-gray-900">Portfolio Allocation</h3>
           {selectedCategory && (
-            <div className="flex items-center mt-2">
+            <div className="flex flex-col sm:flex-row sm:items-center mt-2">
               <button
                 onClick={() => setSelectedCategory(null)}
                 className="text-sm text-blue-600 hover:text-blue-800 flex items-center"
               >
-                <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 mr-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
                 Back to Overview
               </button>
-              <span className="ml-2 text-sm text-gray-500">• {selectedCategory} Breakdown</span>
+              <span className="sm:ml-2 text-sm text-gray-500 mt-1 sm:mt-0">• {selectedCategory} Breakdown</span>
             </div>
           )}
         </div>
-        <div className="text-right">
+        <div className="text-left sm:text-right flex-shrink-0">
           <p className="text-sm text-gray-500">Total Portfolio</p>
-          <p className="text-lg font-semibold text-gray-900">{currentProfile.money}</p>
+          <p className="text-base lg:text-lg font-semibold text-gray-900">{currentProfile.money}</p>
         </div>
       </div>
 
-      <div className="h-80">
+      {/* Responsive chart container - smaller height on mobile for better viewport usage */}
+      <div className="h-64 sm:h-72 lg:h-80">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={displayData}
               cx="50%"
               cy="50%"
-              innerRadius={60}
-              outerRadius={120}
+              innerRadius={40}
+              outerRadius={100}
               paddingAngle={2}
               dataKey="value"
               onClick={!selectedCategory ? handleCellClick : undefined}
@@ -260,18 +262,19 @@ export default function PortfolioAllocation() {
         </ResponsiveContainer>
       </div>
 
-      <div className="mt-6">
-        <div className="grid grid-cols-2 gap-4">
+      {/* Responsive legend grid - single column on mobile, two columns on larger screens */}
+      <div className="mt-4 lg:mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-4">
           {displayData.map((item, index) => (
             <div key={item.name} className="flex items-center">
               <div 
-                className="w-3 h-3 rounded-full mr-2"
+                className="w-3 h-3 rounded-full mr-2 flex-shrink-0"
                 style={{ backgroundColor: item.color || getRandomColor(index) }}
               ></div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-gray-900">{item.name}</span>
-                  <span className="text-sm text-gray-600">{item.value}%</span>
+                  <span className="text-sm font-medium text-gray-900 truncate">{item.name}</span>
+                  <span className="text-sm text-gray-600 ml-2">{item.value}%</span>
                 </div>
                 <div className="text-xs text-gray-500">
                   {formatCurrency(item.amount)}

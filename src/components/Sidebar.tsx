@@ -5,10 +5,12 @@ import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { useProfile } from '@/hooks/useProfile';
 import { PREDEFINED_PROFILES } from '@/utils/profileManagement';
+import { useState } from 'react';
 
 const Sidebar = () => {
   const pathname = usePathname();
   const { currentProfile, updateProfile } = useProfile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navigationItems = [
     { href: '/dashboard', label: 'Dashboard', icon: '/icons/dashboard.svg' },
@@ -27,7 +29,40 @@ const Sidebar = () => {
 
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 text-white flex flex-col" style={{backgroundColor: '#11102B'}}>
+    <>
+      {/* Responsive mobile hamburger button - visible only on mobile screens */}
+      <button
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-md text-white"
+        style={{backgroundColor: '#11102B'}}
+        aria-label="Toggle navigation menu"
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          {isMobileMenuOpen ? (
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          ) : (
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          )}
+        </svg>
+      </button>
+
+      {/* Mobile overlay backdrop - for closing menu when clicking outside */}
+      {isMobileMenuOpen && (
+        <div 
+          className="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-30"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Responsive sidebar - slides in/out on mobile, always visible on desktop */}
+      <aside 
+        className={`
+          fixed left-0 top-0 h-full w-64 text-white flex flex-col z-40 transition-transform duration-300 ease-in-out
+          lg:translate-x-0
+          ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+        `}
+        style={{backgroundColor: '#11102B'}}
+      >
       {/* Brand/Logo */}
       <div className="p-6 border-b border-gray-700 flex items-center gap-3">
         {/* Simple logo SVG */}
@@ -66,6 +101,7 @@ const Sidebar = () => {
             <li key={item.href}>
               <Link
                 href={item.href}
+                onClick={() => setIsMobileMenuOpen(false)} // Close mobile menu on navigation for better UX
                 className={`flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-colors ${
                   pathname === item.href
                     ? 'text-white'
@@ -88,6 +124,7 @@ const Sidebar = () => {
         </ul>
       </nav>
     </aside>
+    </>
   );
 };
 

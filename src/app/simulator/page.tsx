@@ -239,18 +239,18 @@ Please check your connection and try again. If the problem persists, contact sup
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 p-4 lg:p-6">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">Simulator</h1>
-              <p className="text-gray-600">Personalized investment recommendations and portfolio guidance for <strong>{currentProfile.name}</strong></p>
+        {/* Header - responsive layout and typography */}
+        <div className="mb-6 lg:mb-8">
+          <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">Simulator</h1>
+              <p className="text-sm lg:text-base text-gray-600">Personalized investment recommendations and portfolio guidance for <strong>{currentProfile.name}</strong></p>
             </div>
-            <div className="flex gap-3">
+            <div className="flex gap-3 flex-shrink-0">
               <button
-                className="px-4 py-2 bg-[#3A376C] text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="px-3 lg:px-4 py-2 bg-[#3A376C] text-white rounded-lg hover:bg-blue-700 transition-colors text-sm lg:text-base"
               >
                 Save Chat to PDF
               </button>
@@ -258,12 +258,12 @@ Please check your connection and try again. If the problem persists, contact sup
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          {/* Profile & Simulation Tools Sidebar */}
-          <div className="lg:col-span-1 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
+          {/* Profile & Simulation Tools Sidebar - mobile collapsible */}
+          <div className="lg:col-span-1 space-y-4 lg:space-y-6">
             {/* Current Profile Display */}
-            <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-              <h2 className="text-lg font-semibold mb-4 text-blue-600">👤 Active Client Profile</h2>
+            <div className="bg-white p-4 lg:p-6 rounded-xl shadow-md border border-gray-100">
+              <h2 className="text-base lg:text-lg font-semibold mb-3 lg:mb-4 text-blue-600">👤 Active Client Profile</h2>
               <div className="space-y-3">
                 <div className="bg-blue-50 p-3 rounded-lg">
                   <div className="text-sm font-medium text-blue-800">{currentProfile.name}</div>
@@ -279,7 +279,7 @@ Please check your connection and try again. If the problem persists, contact sup
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Goal:</span>
-                    <span className="font-medium text-gray-900">{currentProfile.investmentGoal}</span>
+                    <span className="font-medium text-gray-900 text-right">{currentProfile.investmentGoal}</span>
                   </div>
                   <div>
                     <span className="text-gray-600 text-xs">Asset Classes:</span>
@@ -296,8 +296,8 @@ Please check your connection and try again. If the problem persists, contact sup
             </div>
 
             {/* Simulation Tools */}
-            <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-            <h2 className="text-xl font-semibold mb-4">Shortcuts</h2>
+            <div className="bg-white p-4 lg:p-6 rounded-xl shadow-md border border-gray-100">
+            <h2 className="text-lg lg:text-xl font-semibold mb-4">Shortcuts</h2>
             <div className="space-y-3">
               <button
                 onClick={() => setCurrentMessage(`Provide personalized portfolio optimization recommendations for my ${currentProfile.name} profile`)}
@@ -358,26 +358,26 @@ Please check your connection and try again. If the problem persists, contact sup
           </div>
         </div>
 
-          {/* Chat Interface */}
+          {/* Chat Interface - responsive height and layout */}
           <div className="lg:col-span-3">
             <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
             {/* Chat Header */}
-            <div className="bg-gray-50 px-6 py-4 border-b">
+            <div className="bg-gray-50 px-4 lg:px-6 py-4 border-b">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold">
-                  <img src="/icons/logo.svg" alt="Logo" className="w-23 h-23" />
+                <div className="w-8 lg:w-10 h-8 lg:h-10 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
+                  <img src="/icons/logo.svg" alt="Logo" className="w-6 lg:w-8 h-6 lg:h-8" />
                 </div>
-                <div>
-                  <h3 className="font-semibold">ClarityOne</h3>
-                  <p className="text-sm text-gray-600">
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-semibold text-sm lg:text-base">ClarityOne</h3>
+                  <p className="text-xs lg:text-sm text-gray-600">
                     {isTyping ? 'Analyzing profile...' : `Ready to help`}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Messages Area */}
-            <div className="h-165 overflow-y-auto p-6 space-y-4">
+            {/* Messages Area - responsive height */}
+            <div className="h-96 lg:h-[65vh] overflow-y-auto p-4 lg:p-6 space-y-4">
               {messages.map((message) => (
                 <div
                   key={message.id}
@@ -386,15 +386,15 @@ Please check your connection and try again. If the problem persists, contact sup
                   <div
                     className={`${
                       message.charts && message.charts.length > 0 
-                        ? 'max-w-2xl lg:max-w-4xl' 
-                        : 'max-w-xs lg:max-w-md'
-                    } px-4 py-3 rounded-lg ${
+                        ? 'max-w-full lg:max-w-4xl' 
+                        : 'max-w-[85%] sm:max-w-xs lg:max-w-md'
+                    } px-3 lg:px-4 py-2 lg:py-3 rounded-lg ${
                       message.type === 'user'
                         ? 'bg-blue-600 text-white'
                         : 'bg-gray-100 text-gray-900'
                     }`}
                   >
-                    <div className="whitespace-pre-wrap text-sm">{message.content}</div>
+                    <div className="whitespace-pre-wrap text-xs lg:text-sm break-words">{message.content}</div>
                     
                     {/* Render charts if available */}
                     {message.charts && message.charts.length > 0 && (
@@ -451,26 +451,26 @@ Please check your connection and try again. If the problem persists, contact sup
               <div ref={messagesEndRef} />
             </div>
 
-            {/* File Upload Area */}
+            {/* File Upload Area - responsive padding and layout */}
             {uploadedFiles.length > 0 && (
-              <div className="px-6 py-3 border-t bg-gray-50">
+              <div className="px-4 lg:px-6 py-3 border-t bg-gray-50">
                 <div className="flex flex-wrap gap-2">
                   {uploadedFiles.map((file) => (
                     <div
                       key={file.id}
-                      className="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border text-sm"
+                      className="flex items-center gap-2 bg-white px-2 lg:px-3 py-2 rounded-lg border text-xs lg:text-sm"
                     >
                       <span>{getFileIcon(file.type)}</span>
                       <span
-                        className="cursor-pointer hover:text-blue-600"
+                        className="cursor-pointer hover:text-blue-600 truncate max-w-[150px] lg:max-w-none"
                         onClick={() => setShowFilePreview(file)}
                       >
                         {file.name}
                       </span>
-                      <span className="text-gray-500">({file.size})</span>
+                      <span className="text-gray-500 hidden sm:inline">({file.size})</span>
                       <button
                         onClick={() => removeFile(file.id)}
-                        className="text-red-500 hover:text-red-700 ml-1"
+                        className="text-red-500 hover:text-red-700 ml-1 flex-shrink-0"
                       >
                         ×
                       </button>
@@ -480,15 +480,15 @@ Please check your connection and try again. If the problem persists, contact sup
               </div>
             )}
 
-            {/* Input Area */}
-            <div className="px-6 py-4 border-t bg-gray-50">
-              <div className="flex items-end gap-3">
+            {/* Input Area - responsive layout and sizing */}
+            <div className="px-4 lg:px-6 py-4 border-t bg-gray-50">
+              <div className="flex items-end gap-2 lg:gap-3">
                 <div className="flex-1">
                   <textarea
                     value={currentMessage}
                     onChange={(e) => setCurrentMessage(e.target.value)}
                     placeholder="Ask about portfolio analysis, risk assessment, or investment strategies..."
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 lg:px-4 py-2 lg:py-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm lg:text-base"
                     rows={2}
                     onKeyPress={(e) => {
                       if (e.key === 'Enter' && !e.shiftKey) {
@@ -499,7 +499,7 @@ Please check your connection and try again. If the problem persists, contact sup
                   />
                 </div>
                 
-                <div className="flex gap-2">
+                <div className="flex gap-2 flex-shrink-0">
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -510,7 +510,7 @@ Please check your connection and try again. If the problem persists, contact sup
                   />
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-4 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
+                    className="px-3 lg:px-4 py-2 lg:py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors text-lg lg:text-xl"
                     title="Attach files"
                   >
                     📎
@@ -519,7 +519,7 @@ Please check your connection and try again. If the problem persists, contact sup
                   <button
                     onClick={handleSendMessage}
                     disabled={!currentMessage.trim() && uploadedFiles.length === 0}
-                    className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 lg:px-6 py-2 lg:py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm lg:text-base"
                   >
                     Send
                   </button>

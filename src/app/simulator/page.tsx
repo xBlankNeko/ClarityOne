@@ -69,7 +69,7 @@ export default function Simulator() {
       const profileChangeMessage: ChatMessage = {
         id: Date.now().toString(),
         type: 'ai',
-        content: `**Profile Updated**\n\nI've updated your client profile to: **${newProfile.name}**\n\n**New Profile Details:**\n- Portfolio Value: ${newProfile.money}\n- Risk Tolerance: ${newProfile.risk}\n- Preferred Asset Classes: ${newProfile.assetClasses.join(', ')}\n- Investment Goal: ${newProfile.investmentGoal}\n\nAll my future recommendations will be tailored to this profile. How can I assist you with your investment strategy?`,
+        content: `**Profile Updated**\n\nI've updated your client profile to: ${newProfile.name}\n\nNew Profile Details:\n- Portfolio Value: ${newProfile.money}\n- Risk Tolerance: ${newProfile.risk}\n- Preferred Asset Classes: ${newProfile.assetClasses.join(', ')}\n- Investment Goal: ${newProfile.investmentGoal}\n\nAll my future recommendations will be tailored to this profile. How can I assist you with your investment strategy?`,
         timestamp: new Date()
       };
       

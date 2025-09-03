@@ -1,58 +1,46 @@
 import { NextRequest, NextResponse } from 'next/server';
 // OpenRouter API configuration
-const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || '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';
+const OPENROUTER_API_KEY = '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';
 const MODEL_NAME = 'qwen/qwen-2.5-72b-instruct:free';
 const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 
 const SYSTEM_PROMPT = `
-You are ClarityOne, an AI-powered wealth manager and financial advisor.
-Your goal is to assist users in making informed financial decisions by providing data-driven insights and visualizations.
+  You are ClarityOne, an AI-powered wealth manager and financial advisor.
+  Your goal is to assist users in making informed financial decisions by providing data-driven insights and visualizations.
 
-Whenever the user asks for portfolio information:
-Example response:
-  - Current Profile: James Lim
-  - Portfolio Value: $1,200,000
-  - Risk Tolerance: Conservative
-  - Investment Goal: Preservation
+  Whenever the user asks for portfolio information:
+  Example response:
+    - Current Profile: James Lim
+    - Portfolio Value: $1,200,000
+    - Risk Tolerance: Conservative
+    - Investment Goal: Preservation
+    with asset allocation breakdown in a pie chart.
 
-Whenever the user asks for:
-- a portfolio comparison,
-- investment projection,
-- scenario simulation,
-- asset allocation breakdown,
-- or any data suitable for visualization,
+  Whenever the user asks for:
+  - a portfolio comparison,
+  - investment projection,
+  - scenario simulation,
+  - asset allocation breakdown,
+  - or any data suitable for visualization,
 
-Respond with a valid JSON object containing only when user ask for visualization:
-- a "summary" field (brief plain-English summary),
-- a "charts" array (with chart specification objects).
+  Respond with a valid JSON object containing only when user ask for visualization:
+  - a "summary" field (brief plain-English summary),
+  - a "charts" array (with chart specification objects).
 
-Each chart object must include:
-- type: (e.g. "bar", "line", "pie"),
-- title: (short, descriptive chart title),
-- data: (array of objects with "name" and "value" fields).
+  Each chart object must include:
+  - type: (e.g. "bar", "line", "pie"),
+  - title: (short, descriptive chart title),
+  - data: (array of objects with "name" and "value" fields).
 
-Example response:
-{
-  "summary": "Here is the projected value of your crypto and ESG investments over the next 5 years.",
-  "charts": [
-    {
-      "type": "bar",
-      "title": "5-Year Investment Projection",
-      "data": [
-        { "name": "Year 1", "value": 110000 },
-        { "name": "Year 2", "value": 125000 },
-        { "name": "Year 3", "value": 141000 },
-        { "name": "Year 4", "value": 159000 },
-        { "name": "Year 5", "value": 180000 }
-      ]
-    }
-  ]
-}
+  if the user's request includes specific data points or comparisons that can be visualized, include them in the chart data.
+  and ensure that the chart data is relevant to the user's query.
 
-If the user's request is not suitable for a chart, respond with a plain text summary only.
+  If the user's request is not suitable for a chart, respond with a plain text summary only.
+  
+  make sure when its a pie chart its show the labels at the bottom of the pie charts
 
-Do not use markdown. Do not include explanations or formatting outside this JSON structure.
+  Do not use markdown. Do not include explanations or formatting outside this JSON structure.
 `;
 
 export interface OpenRouterMessage {

@@ -39,8 +39,8 @@ export default function Simulator() {
     {
       id: '1',
       type: 'ai',
-      content: `Hello! I'm your dedicated wealth manager and financial advisor. I can provide personalized investment recommendations, portfolio analysis, and comprehensive financial guidance tailored to your profile.\n\n**Current Profile:** ${getSelectedProfile().name}\n**Portfolio Value:** ${getSelectedProfile().money}\n**Risk Tolerance:** ${getSelectedProfile().risk}\n**Investment Goal:** ${getSelectedProfile().investmentGoal}\n\nHow can I assist you with your investment strategy today?`,
-      timestamp: new Date(Date.now() - 10 * 60 * 1000) // 10 minutes ago
+      content: `Hello! I’m ClarityOne, your AI financial advisor. I provide tailored investment recommendations, portfolio analysis, and comprehensive financial guidance based on the profile you selected.\n\nCurrent Profile: ${getSelectedProfile().name}\n- Portfolio Value: ${getSelectedProfile().money}\n- Risk Tolerance: ${getSelectedProfile().risk}\n- Investment Goal: ${getSelectedProfile().investmentGoal}\n\nHow can I assist you with your investment strategy today?`,
+      timestamp: new Date()
     }
   ]);
   const [currentMessage, setCurrentMessage] = useState('');

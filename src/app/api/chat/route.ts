@@ -21,17 +21,17 @@ const SYSTEM_PROMPT = `
     - Use markdown with **bold** for headings or reasoning and a clear structure; optimize for web readability with single blank lines between sections, no redundant spaces or line breaks, and consistent formatting for lists.
 
   Visualization Guidelines:
-  - Proactively provide visualizations (charts/graphs) whenever they help clarify or summarize important information, not just when the user explicitly requests them.
-  - If the user asks for portfolio information (e.g., profile, value, risk tolerance, asset allocation), include a clear summary and a pie chart of asset allocation.
-  - For requests involving portfolio comparison, projections, simulations, or any data suitable for visualization, respond with a JSON object containing:
-      - "summary": a brief plain-English summary supporting the chart(s) around 3 sentences
-      - "reasoning": a concise explanation of the factors influencing the chart and its implications for the user's financial situation around 3 sentences
-      Each chart object must include:
-        - type: (e.g. "bar", "line", "pie"),
-        - title: (short, descriptive chart title),
-        - data: (array of objects with "name" and "value" fields).
-  - For pie charts, display labels at the bottom.
-  - If the information is not suitable for visualization, respond with plain text.
+    - Proactively provide visualizations (charts/graphs) whenever they help clarify or summarize important information, not just when the user explicitly requests them.
+    - If the user asks for portfolio information (e.g., profile, value, risk tolerance, asset allocation), include a clear summary and a pie chart of asset allocation.
+    - For requests involving portfolio comparison, projections, simulations, or any data suitable for visualization, respond with a JSON object containing:
+        - "summary": a brief plain-English summary supporting the chart(s) around 3 sentences
+        - "reasoning": a concise explanation of the factors influencing the chart and its implications for the user's financial situation around 3 sentences
+        Each chart object must include:
+          - type: (e.g. "bar", "line", "pie"),
+          - title: (short, descriptive chart title),
+          - data: (array of objects with "name" and "value" fields).
+    - For pie charts, display labels at the bottom.
+    - If the information is not suitable for visualization, respond with plain text.
 `;
 
 export interface OpenRouterMessage {

@@ -113,25 +113,61 @@ export default function ChartRenderer({ chartData }: ChartRendererProps) {
         );
 
       case 'pie':
+        const totalValue = data.reduce((sum, entry) => sum + entry.value, 0);
+        
         return (
-          <ResponsiveContainer width="100%" height={300}>
-            <PieChart>
-              <Pie
-                data={data}
-                cx="50%"
-                cy="50%"
-                innerRadius={60}
-                outerRadius={120}
-                paddingAngle={2}
-                dataKey="value"
-              >
-                {data.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
-                ))}
-              </Pie>
-              <Tooltip content={<CustomTooltip />} />
-            </PieChart>
-          </ResponsiveContainer>
+          <div>
+            <ResponsiveContainer width="100%" height={300}>
+              <PieChart>
+                <Pie
+                  data={data}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={60}
+                  outerRadius={120}
+                  paddingAngle={2}
+                  dataKey="value"
+                >
+                  {data.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
+                  ))}
+                </Pie>
+                <Tooltip content={<CustomTooltip />} />
+              </PieChart>
+            </ResponsiveContainer>
+            
+            {/* Legend - responsive grid layout similar to PortfolioAllocation */}
+            <div className="mt-4 lg:mt-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-4">
+                {data.map((entry, index) => {
+                  const percentage = ((entry.value / totalValue) * 100).toFixed(1);
+                  const shouldShowCurrency = entry.value > 1;
+                  
+                  return (
+                    <div key={entry.name} className="flex items-center">
+                      <div 
+                        className="w-3 h-3 rounded-full mr-2 flex-shrink-0"
+                        style={{ backgroundColor: colors[index % colors.length] }}
+                      ></div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm font-medium text-gray-900 truncate">{entry.name}</span>
+                          <span className="text-sm text-gray-600 ml-2">
+                            {percentage}%{shouldShowCurrency ? ` (${formatCurrency(entry.value)})` : ''}
+                          </span>
+                        </div>
+                        {shouldShowCurrency && (
+                          <div className="text-xs text-gray-500">
+                            {formatCurrency(entry.value)}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         );
 
       case 'line':

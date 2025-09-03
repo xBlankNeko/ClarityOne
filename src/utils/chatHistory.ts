@@ -82,6 +82,9 @@ export function generateWelcomeMessage(profile: Profile): ChatMessage {
   return {
     id: '1',
     type: 'ai',
-    content: `Hello! I'm ClarityOne, your AI financial advisor. I provide tailored investment recommendations, portfolio analysis, and comprehensive financial guidance based on the profile you selected.\nCurrent Profile: ${profile.name}\n- Portfolio Value: ${profile.money}\n- Risk Tolerance: ${profile.risk}\n- Investment Goal: ${profile.investmentGoal}\n\nHow can I assist you with your investment strategy today?`
+    content: `Hello! I'm ClarityOne, your AI financial advisor. I provide tailored investment recommendations, portfolio analysis, and comprehensive financial guidance based on the profile you selected.\n\nCurrent Profile: ${profile.name} 
+    - Portfolio Value: ${profile.money}
+    - Risk Tolerance: ${profile.risk}
+    - Investment Goal: ${profile.investmentGoal}\n\nHow can I assist you with your investment strategy today?`
   };
 }

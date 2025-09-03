@@ -11,6 +11,7 @@ import { extractPreferences, updateAccumulatedPreferences, generatePreferencesCo
 import { generatePortfolioContext } from '@/utils/portfolioCustomization';
 import { saveChatHistory, loadChatHistory, clearChatHistory, generateWelcomeMessage } from '@/utils/chatHistory';
 import ChartRenderer, { parseAIResponseForCharts, ChartData } from '@/components/ChartRenderer';
+import ReactMarkdown from 'react-markdown';
 
 interface ChatMessage {
   id: string;
@@ -107,7 +108,11 @@ export default function Simulator() {
       const profileChangeMessage: ChatMessage = {
         id: Date.now().toString(),
         type: 'ai',
-        content: `**Profile Updated**\n\nI've updated your client profile to: ${newProfile.name}\nNew Profile Details:\n- Portfolio Value: ${newProfile.money}\n- Risk Tolerance: ${newProfile.risk}\n- Preferred Asset Classes: ${newProfile.assetClasses.join(', ')}\n- Investment Goal: ${newProfile.investmentGoal}\n\nAll my future recommendations will be tailored to this profile. How can I assist you with your investment strategy?`
+        content: `**Profile Updated**\nI've updated your client profile to: ${newProfile.name}\n\nNew Profile Details:
+        - Portfolio Value: ${newProfile.money}
+        - Risk Tolerance: ${newProfile.risk}
+        - Preferred Asset Classes: ${newProfile.assetClasses.join(', ')}
+        - Investment Goal: ${newProfile.investmentGoal}\n\nAll my future recommendations will be tailored to this profile. How can I assist you with your investment strategy?`
       };
       
       setMessages(prev => [...prev, profileChangeMessage]);
@@ -208,7 +213,7 @@ ${preferencesContext}`;
       const errorResponse: ChatMessage = {
         id: (Date.now() + 1).toString(),
         type: 'ai',
-        content: `❌ **Error**: ${errorMessage}
+        content: `❌ Error: ${errorMessage}
 
         Please check your connection and try again. If the problem persists, contact support.`,
       };
@@ -285,6 +290,7 @@ ${preferencesContext}`;
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 lg:p-6">
+      <div className="h-12 lg:h-0" />
       <div className="max-w-7xl mx-auto">
         {/* Header - responsive layout and typography */}
         <div className="mb-6 lg:mb-8">
@@ -464,7 +470,7 @@ ${preferencesContext}`;
                     <div className="w-full">
                       <div className="px-4 lg:px-6 py-4 lg:py-6">
                         <div className="whitespace-pre-wrap text-sm lg:text-base break-words text-gray-900 leading-relaxed">
-                          {message.content}
+                          <ReactMarkdown>{message.content}</ReactMarkdown>
                         </div>
                         
                         {/* Render charts if available */}

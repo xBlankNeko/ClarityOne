@@ -142,6 +142,7 @@ export default function Meetings() {
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 lg:p-6">
+      <div className="h-12 lg:h-0" />
       <div className="max-w-7xl mx-auto">
         {/* Header - responsive typography */}
         <div className="mb-6 lg:mb-8">
@@ -274,10 +275,6 @@ export default function Meetings() {
             <button className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3">
               <span className="text-xl">📅</span>
               <span>Schedule New Meeting</span>
-            </button>
-            <button className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3">
-              <span className="text-xl">🎥</span>
-              <span>Join Meeting</span>
             </button>
             <button className="w-full p-3 text-left border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-3">
               <span className="text-xl">📜</span>

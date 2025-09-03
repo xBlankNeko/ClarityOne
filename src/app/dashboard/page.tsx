@@ -14,6 +14,7 @@ export default function Dashboard() {
   
   return (
     <div className="min-h-screen bg-gray-50 p-4 lg:p-6">
+      <div className="h-12 lg:h-0" />
       <div className="max-w-7xl mx-auto">
         {/* Header - responsive text sizes */}
         <div className="mb-6 lg:mb-8">

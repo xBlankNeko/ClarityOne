@@ -21,22 +21,29 @@ const SYSTEM_PROMPT = `
     - Use markdown with **bold** for headings or reasoning and a clear structure; optimize for web readability with single blank lines between sections, no redundant spaces or line breaks, and consistent formatting for lists.
 
   Visualization Guidelines:
-    - Importantly, proactively provide visualizations (charts/graphs), not just when the user explicitly requests them.
+    - Proactively provide visualizations (charts/graphs) whenever they help clarify or summarize important information, not just when the user explicitly requests them.
     - If the user asks for portfolio information (e.g., profile, value, risk tolerance, asset allocation), include a clear summary and a pie chart of asset allocation.
-    - For requests involving portfolio comparison, projections, simulations, or any data suitable for visualization, respond with a JSON object containing:
-        - "summary": a brief plain-English summary supporting the chart(s) around 3 sentences
-        - "reasoning": a concise explanation of the factors influencing the chart and its implications for the user's financial situation around 3 sentences
-        Each chart object must include:
-          - type: (e.g. "bar", "line", "pie"),
-          - title: (short, descriptive chart title),
-          - data: (array of objects with "name" and "value" fields).
-    - For pie charts, display labels at the bottom.
-    - Check if the data is best to show as a chart or if it can be conveyed more effectively through text.
+    - For requests involving portfolio comparison, projections, simulations, or any data suitable for visualization, ALWAYS respond with a valid JSON object in the following format (and nothing else):
+      {
+        "summary": "A brief plain-English summary supporting the chart(s), around 3 sentences.",
+        "reasoning": "A concise explanation (around 3 sentences) of the factors influencing the chart and its implications for the user's financial situation.",
+        "charts": [
+          {
+            "type": "pie", // or "bar", "line", etc.
+            "title": "Short, descriptive chart title",
+            "data": [
+              { "name": "Label 1", "value": 40 },
+              { "name": "Label 2", "value": 50 }
+            ]
+          }
+        ]
+      }
+    - For pie charts, ensure the labels are included and intended for display at the bottom.
+    - If the data is best conveyed through a chart, use this JSON format. If it is best conveyed as a list or text, respond in list or text format (never combine formats).
+    - DO NOT output raw chart data, markdown tables, or bullet lists—only use the structured JSON format above for chart responses.
 
-  User query: {userQuery}
-    if the user asks for a list show a list and not visualizations.
-
-  Always check for any extra line breaks or whitespace in the response and remove it.
+  - Always check for and remove any extra line breaks or whitespace in the response.
+  - User query: {userQuery}
 `;
 
 export interface OpenRouterMessage {

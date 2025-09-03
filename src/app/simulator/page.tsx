@@ -9,6 +9,7 @@ import { getSelectedProfile, generateProfileContext } from '@/utils/profileManag
 import { generateFinancialAdvice, OpenRouterMessage } from '@/utils/openrouter';
 import { extractPreferences, updateAccumulatedPreferences, generatePreferencesContext } from '@/utils/preferenceAccumulator';
 import { generatePortfolioContext } from '@/utils/portfolioCustomization';
+import { saveChatHistory, loadChatHistory, clearChatHistory, generateWelcomeMessage } from '@/utils/chatHistory';
 import ChartRenderer, { parseAIResponseForCharts, ChartData } from '@/components/ChartRenderer';
 
 interface ChatMessage {
@@ -35,13 +36,15 @@ interface UploadedFile {
 export default function Simulator() {
   const { toasts, removeToast, showSuccess } = useToast();
   const [currentProfile, setCurrentProfile] = useState(() => getSelectedProfile());
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: '1',
-      type: 'ai',
-      content: `Hello! I’m ClarityOne, your AI financial advisor. I provide tailored investment recommendations, portfolio analysis, and comprehensive financial guidance based on the profile you selected.\nCurrent Profile: ${getSelectedProfile().name}\n- Portfolio Value: ${getSelectedProfile().money}\n- Risk Tolerance: ${getSelectedProfile().risk}\n- Investment Goal: ${getSelectedProfile().investmentGoal}\n\nHow can I assist you with your investment strategy today?`
+  // Initialize messages with localStorage data or default welcome message
+  const [messages, setMessages] = useState<ChatMessage[]>(() => {
+    const savedHistory = loadChatHistory();
+    if (savedHistory && savedHistory.length > 0) {
+      return savedHistory;
     }
-  ]);
+    // Return default welcome message if no saved history
+    return [generateWelcomeMessage(getSelectedProfile())];
+  });
   const [currentMessage, setCurrentMessage] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
@@ -113,6 +116,11 @@ export default function Simulator() {
     window.addEventListener('profileChanged', handleProfileChange);
     return () => window.removeEventListener('profileChanged', handleProfileChange);
   }, []);
+
+  // Save chat history to localStorage whenever messages change
+  useEffect(() => {
+    saveChatHistory(messages);
+  }, [messages]);
 
   const handleSendMessage = async () => {
     if (!currentMessage.trim() && uploadedFiles.length === 0) return;
@@ -211,7 +219,13 @@ ${preferencesContext}`;
     }
   };
 
-
+  const handleClearChat = () => {
+    // Clear messages from both UI and localStorage
+    const welcomeMessage = generateWelcomeMessage(currentProfile);
+    setMessages([welcomeMessage]);
+    clearChatHistory();
+    showSuccess('Chat history cleared successfully');
+  };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
@@ -404,6 +418,18 @@ ${preferencesContext}`;
                     {isTyping ? 'Analyzing profile...' : `Ready to help`}
                   </p>
                 </div>
+                {/* Clear Chat Button */}
+                <button
+                  onClick={handleClearChat}
+                  className="flex items-center gap-2 px-3 py-2 text-xs lg:text-sm text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  title="Clear chat history"
+                  aria-label="Clear chat history"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                  <span className="hidden sm:inline">Clear Chat</span>
+                </button>
               </div>
             </div>
 

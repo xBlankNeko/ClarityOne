@@ -379,64 +379,63 @@ Please check your connection and try again. If the problem persists, contact sup
             {/* Messages Area - responsive height */}
             <div className="h-96 lg:h-[65vh] overflow-y-auto p-4 lg:p-6 space-y-4">
               {messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`${
-                      message.charts && message.charts.length > 0 
-                        ? 'max-w-full lg:max-w-4xl' 
-                        : 'max-w-[85%] sm:max-w-xs lg:max-w-md'
-                    } px-3 lg:px-4 py-2 lg:py-3 rounded-lg ${
-                      message.type === 'user'
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-gray-100 text-gray-900'
-                    }`}
-                  >
-                    <div className="whitespace-pre-wrap text-xs lg:text-sm break-words">{message.content}</div>
-                    
-                    {/* Render charts if available */}
-                    {message.charts && message.charts.length > 0 && (
-                      <div className="mt-3 space-y-3">
-                        {message.charts.map((chart, index) => (
-                          <ChartRenderer key={index} chartData={chart} />
-                        ))}
-                      </div>
-                    )}
-                    
-                    {message.attachments && message.attachments.length > 0 && (
-                      <div className="mt-2 space-y-1">
-                        {message.attachments.map((attachment) => (
-                          <div
-                            key={attachment.id}
-                            className={`flex items-center gap-2 p-2 rounded text-xs ${
-                              message.type === 'user' ? 'bg-blue-500' : 'bg-gray-200'
-                            }`}
-                          >
-                            <span>{getFileIcon(attachment.type)}</span>
-                            <span className="truncate">{attachment.name}</span>
-                            <span>({attachment.size})</span>
+                <div key={message.id}>
+                  {message.type === 'user' ? (
+                    /* User message - keep as chat bubble (right-aligned) */
+                    <div className="flex justify-end">
+                      <div className="max-w-[85%] sm:max-w-xs lg:max-w-md px-3 lg:px-4 py-2 lg:py-3 rounded-lg bg-blue-600 text-white">
+                        <div className="whitespace-pre-wrap text-xs lg:text-sm break-words">{message.content}</div>
+                        
+                        {message.attachments && message.attachments.length > 0 && (
+                          <div className="mt-2 space-y-1">
+                            {message.attachments.map((attachment) => (
+                              <div
+                                key={attachment.id}
+                                className="flex items-center gap-2 p-2 rounded text-xs bg-blue-500"
+                              >
+                                <span>{getFileIcon(attachment.type)}</span>
+                                <span className="truncate">{attachment.name}</span>
+                                <span>({attachment.size})</span>
+                              </div>
+                            ))}
                           </div>
-                        ))}
+                        )}
+                        
+                        <div className="text-xs mt-2 text-blue-100">
+                          {formatTime(message.timestamp)}
+                        </div>
                       </div>
-                    )}
-                    
-                    <div
-                      className={`text-xs mt-2 ${
-                        message.type === 'user' ? 'text-blue-100' : 'text-gray-500'
-                      }`}
-                    >
-                      {formatTime(message.timestamp)}
                     </div>
-                  </div>
+                  ) : (
+                    /* AI message - full width with padding, no chat bubble */
+                    <div className="w-full">
+                      <div className="px-4 lg:px-6 py-4 lg:py-6">
+                        <div className="whitespace-pre-wrap text-sm lg:text-base break-words text-gray-900 leading-relaxed">
+                          {message.content}
+                        </div>
+                        
+                        {/* Render charts if available */}
+                        {message.charts && message.charts.length > 0 && (
+                          <div className="mt-6 space-y-4">
+                            {message.charts.map((chart, index) => (
+                              <ChartRenderer key={index} chartData={chart} />
+                            ))}
+                          </div>
+                        )}
+                        
+                        <div className="text-xs mt-4 text-gray-500">
+                          {formatTime(message.timestamp)}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
 
               {isTyping && (
-                <div className="flex justify-start">
-                  <div className="bg-gray-100 text-gray-900 px-4 py-3 rounded-lg">
-                    <div className="flex items-center gap-2">
+                <div className="w-full">
+                  <div className="px-4 lg:px-6 py-4 lg:py-6">
+                    <div className="flex items-center gap-3">
                       <div className="flex space-x-1">
                         <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
                         <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>

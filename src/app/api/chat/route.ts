@@ -39,7 +39,6 @@ const SYSTEM_PROMPT = `
     - For pie charts, display labels at the bottom.
     - If the information is not suitable for visualization, respond with plain text.
     - Always ensure visualizations are relevant, clear, and enhance understanding of the financial insights provided.
-
 `;
 
 export interface OpenRouterMessage {

@@ -225,7 +225,7 @@ export default function MyDocuments() {
         {/* Header - responsive typography */}
         <div className="mb-6 lg:mb-8">
           <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">My Documents</h1>
-          <p className="text-sm lg:text-base text-gray-600">Manage and organize your financial documents</p>
+          <p className="text-sm lg:text-base text-gray-600">Manage and organize client financial documents</p>
         </div>
 
         {/* Current Profile Info - responsive layout */}

@@ -19,7 +19,7 @@ const Sidebar = () => {
     { href: '/meetings', label: 'Meetings', icon: '/icons/meeting.svg' },
     { href: '/my-documents', label: 'My Documents', icon: '/icons/mydocument.svg' },
     { href: '/clientprofiles', label: 'Client Profiles', icon: '/icons/clients.svg' },
-    { href: '/logout', label: 'Logout', icon: '/icons/logout.svg' },
+    { href: '#', label: 'Logout', icon: '/icons/logout.svg' },
   ];
 
   // Helper: get initials from profile name

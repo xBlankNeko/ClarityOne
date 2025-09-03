@@ -146,7 +146,7 @@ export default function Meetings() {
         {/* Header - responsive typography */}
         <div className="mb-6 lg:mb-8">
           <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">Meetings</h1>
-          <p className="text-sm lg:text-base text-gray-600">Manage your appointments and meeting schedules</p>
+          <p className="text-sm lg:text-base text-gray-600">Manage client appointments and meeting schedules</p>
         </div>
 
         {/* Current Profile Info - responsive layout */}
@@ -179,20 +179,6 @@ export default function Meetings() {
         <div className="lg:col-span-2 bg-white p-4 lg:p-6 rounded-xl shadow-md border border-gray-100">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
             <h2 className="text-lg lg:text-xl font-semibold">Upcoming Meetings</h2>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:gap-3">
-              <button 
-                onClick={() => showInfo('Request Meeting functionality coming soon')}
-                className="px-3 lg:px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center gap-2 text-sm lg:text-base"
-              >
-                📝 <span className="hidden sm:inline">Request Meeting</span><span className="sm:hidden">Request</span>
-              </button>
-              <button 
-                onClick={() => setShowCalendarModal(true)}
-                className="px-3 lg:px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-sm lg:text-base"
-              >
-                📅 <span className="hidden sm:inline">Open Calendar</span><span className="sm:hidden">Calendar</span>
-              </button>
-            </div>
           </div>
           
           <div className="space-y-4">

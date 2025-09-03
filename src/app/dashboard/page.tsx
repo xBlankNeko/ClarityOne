@@ -18,7 +18,7 @@ export default function Dashboard() {
         {/* Header - responsive text sizes */}
         <div className="mb-6 lg:mb-8">
           <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
-          <p className="text-sm lg:text-base text-gray-600">Monitor your portfolio performance and get personalized insights</p>
+          <p className="text-sm lg:text-base text-gray-600">Monitor client portfolio performance and get personalized insights</p>
         </div>
 
         {/* Current Profile Info - responsive layout */}

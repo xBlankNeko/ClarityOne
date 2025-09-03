@@ -250,16 +250,9 @@ Please check your connection and try again. If the problem persists, contact sup
             </div>
             <div className="flex gap-3">
               <button
-                onClick={() => setShowSaveModal(true)}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                className="px-4 py-2 bg-[#3A376C] text-white rounded-lg hover:bg-blue-700 transition-colors"
               >
-                💾 Save Conversation
-              </button>
-              <button
-                onClick={() => setShowSaveModal(true)}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                📨 Save & Send to WM
+                Save Chat to PDF
               </button>
             </div>
           </div>
@@ -304,7 +297,7 @@ Please check your connection and try again. If the problem persists, contact sup
 
             {/* Simulation Tools */}
             <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-            <h2 className="text-xl font-semibold mb-4">💼 Wealth Manager Tools</h2>
+            <h2 className="text-xl font-semibold mb-4">Shortcuts</h2>
             <div className="space-y-3">
               <button
                 onClick={() => setCurrentMessage(`Provide personalized portfolio optimization recommendations for my ${currentProfile.name} profile`)}
@@ -377,14 +370,14 @@ Please check your connection and try again. If the problem persists, contact sup
                 <div>
                   <h3 className="font-semibold">ClarityOne</h3>
                   <p className="text-sm text-gray-600">
-                    {isTyping ? 'Analyzing your profile...' : `Advising ${currentProfile.name} • Ready to help`}
+                    {isTyping ? 'Analyzing profile...' : `Ready to help`}
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Messages Area */}
-            <div className="h-96 overflow-y-auto p-6 space-y-4">
+            <div className="h-165 overflow-y-auto p-6 space-y-4">
               {messages.map((message) => (
                 <div
                   key={message.id}
@@ -449,7 +442,7 @@ Please check your connection and try again. If the problem persists, contact sup
                         <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
                         <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                       </div>
-                      <span className="text-sm text-gray-500">AI is thinking...</span>
+                      <span className="text-sm text-gray-500">ClarityOne is thinking...</span>
                     </div>
                   </div>
                 </div>

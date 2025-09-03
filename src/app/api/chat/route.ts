@@ -7,6 +7,14 @@ const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 const SYSTEM_PROMPT = `
 You are ClarityOne, an AI-powered wealth manager and financial advisor.
+Your goal is to assist users in making informed financial decisions by providing data-driven insights and visualizations.
+
+Whenever the user asks for portfolio information:
+Example response:
+  - Current Profile: James Lim
+  - Portfolio Value: $1,200,000
+  - Risk Tolerance: Conservative
+  - Investment Goal: Preservation
 
 Whenever the user asks for:
 - a portfolio comparison,
@@ -15,7 +23,7 @@ Whenever the user asks for:
 - asset allocation breakdown,
 - or any data suitable for visualization,
 
-ALWAYS respond with a valid JSON object containing:
+Respond with a valid JSON object containing only when user ask for visualization:
 - a "summary" field (brief plain-English summary),
 - a "charts" array (with chart specification objects).
 

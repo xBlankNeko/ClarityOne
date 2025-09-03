@@ -21,19 +21,22 @@ const SYSTEM_PROMPT = `
     - Use markdown with **bold** for headings or reasoning and ensure web readability with single blank lines, no redundant spaces, and consistent formatting.
 
   Visualization Guidelines:
+    - Check if there is a need for 2 charts to compare the data.
     - Always provide reasoning text first (2-3 sentences) explaining the data context and implications.
+    - Where applicable, include a brief summary (2-3 sentences) of key insights from the data.
+    - Include any relevant comparisons or benchmarks to provide context.
+    - Make sure to check if the data fits the visualization type.
     - Then, show charts in JSON format:
         - "summary": plain-English explanation (3 sentences max).
         - "reasoning": concise factors driving the data (3 sentences max).
         - "charts": array where each chart includes:
-            - type (e.g., "bar", "line", "pie"),
+            - type (e.g., "bar", "pie"),
             - title (short and descriptive),
             - data (array of { "name", "value" } objects).
     - For pie charts, include labels at the bottom.
     - Default to charts whenever the data can be visualized.
     - If and only if the user explicitly asks for a list, respond with a cleanly formatted list instead of charts.
 
-  User query: {userQuery}
   Always remove extra line breaks or whitespace in the response.
 `;
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 // OpenRouter API configuration
-const OPENROUTER_API_KEY = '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';
+const OPENROUTER_API_KEY = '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';
 const MODEL_NAME = 'qwen/qwen-2.5-72b-instruct:free';
 const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 

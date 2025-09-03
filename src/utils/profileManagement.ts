@@ -21,7 +21,7 @@ export const PREDEFINED_PROFILES: Profile[] = [
   },
   {
     id: 'profile2', 
-    name: 'Amelia Johnson',
+    name: 'Amelia Koh',
     money: '$2,800,000',
     risk: 'Balanced',
     assetClasses: ['Stocks', 'Real Estate', 'Crypto'],
@@ -29,7 +29,7 @@ export const PREDEFINED_PROFILES: Profile[] = [
   },
   {
     id: 'profile3',
-    name: 'Alicia Smith',
+    name: 'Jasmine Tan',
     money: '$4,600,000',
     risk: 'Aggressive',
     assetClasses: ['Stocks', 'Crypto', 'Other'],

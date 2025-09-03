@@ -14,7 +14,6 @@ interface ChatMessage {
   id: string;
   type: 'user' | 'ai';
   content: string;
-  timestamp: Date;
   attachments?: Array<{
     id: string;
     name: string;
@@ -39,8 +38,7 @@ export default function Simulator() {
     {
       id: '1',
       type: 'ai',
-      content: `Hello! I’m ClarityOne, your AI financial advisor. I provide tailored investment recommendations, portfolio analysis, and comprehensive financial guidance based on the profile you selected.\n\nCurrent Profile: ${getSelectedProfile().name}\n- Portfolio Value: ${getSelectedProfile().money}\n- Risk Tolerance: ${getSelectedProfile().risk}\n- Investment Goal: ${getSelectedProfile().investmentGoal}\n\nHow can I assist you with your investment strategy today?`,
-      timestamp: new Date()
+      content: `Hello! I’m ClarityOne, your AI financial advisor. I provide tailored investment recommendations, portfolio analysis, and comprehensive financial guidance based on the profile you selected.\nCurrent Profile: ${getSelectedProfile().name}\n- Portfolio Value: ${getSelectedProfile().money}\n- Risk Tolerance: ${getSelectedProfile().risk}\n- Investment Goal: ${getSelectedProfile().investmentGoal}\n\nHow can I assist you with your investment strategy today?`
     }
   ]);
   const [currentMessage, setCurrentMessage] = useState('');
@@ -69,8 +67,7 @@ export default function Simulator() {
       const profileChangeMessage: ChatMessage = {
         id: Date.now().toString(),
         type: 'ai',
-        content: `**Profile Updated**\n\nI've updated your client profile to: ${newProfile.name}\n\nNew Profile Details:\n- Portfolio Value: ${newProfile.money}\n- Risk Tolerance: ${newProfile.risk}\n- Preferred Asset Classes: ${newProfile.assetClasses.join(', ')}\n- Investment Goal: ${newProfile.investmentGoal}\n\nAll my future recommendations will be tailored to this profile. How can I assist you with your investment strategy?`,
-        timestamp: new Date()
+        content: `**Profile Updated**\n\nI've updated your client profile to: ${newProfile.name}\nNew Profile Details:\n- Portfolio Value: ${newProfile.money}\n- Risk Tolerance: ${newProfile.risk}\n- Preferred Asset Classes: ${newProfile.assetClasses.join(', ')}\n- Investment Goal: ${newProfile.investmentGoal}\n\nAll my future recommendations will be tailored to this profile. How can I assist you with your investment strategy?`
       };
       
       setMessages(prev => [...prev, profileChangeMessage]);
@@ -90,7 +87,6 @@ export default function Simulator() {
       id: Date.now().toString(),
       type: 'user',
       content: messageToSend,
-      timestamp: new Date(),
       attachments: filesToProcess.map(file => ({
         id: file.id,
         name: file.name,
@@ -151,7 +147,6 @@ ${preferencesContext}`;
         id: (Date.now() + 1).toString(),
         type: 'ai',
         content: parsedResponse.summary,
-        timestamp: new Date(),
         charts: parsedResponse.charts
       };
 
@@ -170,8 +165,7 @@ ${preferencesContext}`;
         type: 'ai',
         content: `❌ **Error**: ${errorMessage}
 
-Please check your connection and try again. If the problem persists, contact support.`,
-        timestamp: new Date()
+        Please check your connection and try again. If the problem persists, contact support.`,
       };
       
       setMessages(prev => [...prev, errorResponse]);
@@ -400,10 +394,6 @@ Please check your connection and try again. If the problem persists, contact sup
                             ))}
                           </div>
                         )}
-                        
-                        <div className="text-xs mt-2 text-blue-100">
-                          {formatTime(message.timestamp)}
-                        </div>
                       </div>
                     </div>
                   ) : (
@@ -422,10 +412,6 @@ Please check your connection and try again. If the problem persists, contact sup
                             ))}
                           </div>
                         )}
-                        
-                        <div className="text-xs mt-4 text-gray-500">
-                          {formatTime(message.timestamp)}
-                        </div>
                       </div>
                     </div>
                   )}

@@ -220,55 +220,55 @@ export default function MyDocuments() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 p-4 lg:p-6">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">My Documents</h1>
-          <p className="text-gray-600">Manage and organize your financial documents</p>
+        {/* Header - responsive typography */}
+        <div className="mb-6 lg:mb-8">
+          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">My Documents</h1>
+          <p className="text-sm lg:text-base text-gray-600">Manage and organize your financial documents</p>
         </div>
 
-        {/* Current Profile Info */}
+        {/* Current Profile Info - responsive layout */}
         <div className="mb-6 bg-green-50 border border-green-200 rounded-lg p-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center space-x-3">
-              <div className="bg-green-100 rounded-full p-2">
+              <div className="bg-green-100 rounded-full p-2 flex-shrink-0">
                 <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <div>
-                <h3 className="font-semibold text-green-900">Documents for: {currentProfile.name}</h3>
-                <p className="text-sm text-green-700">
+              <div className="min-w-0 flex-1">
+                <h3 className="font-semibold text-green-900 text-sm lg:text-base">Documents for: {currentProfile.name}</h3>
+                <p className="text-xs lg:text-sm text-green-700 break-words">
                   {currentProfile.money} Portfolio • {currentProfile.assetClasses.join(', ')}
                 </p>
               </div>
             </div>
             <Link 
               href="/setting"
-              className="text-green-600 hover:text-green-800 text-sm font-medium"
+              className="text-green-600 hover:text-green-800 text-sm font-medium whitespace-nowrap"
             >
               Switch Profile →
             </Link>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-        {/* Header with actions */}
+        <div className="bg-white p-4 lg:p-6 rounded-xl shadow-md border border-gray-100">
+        {/* Header with actions - responsive layout */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-          <h2 className="text-xl font-semibold">Document Library</h2>
-          <div className="flex items-center gap-3">
+          <h2 className="text-lg lg:text-xl font-semibold">Document Library</h2>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:gap-3 w-full sm:w-auto">
             {selectedDocuments.size > 0 && (
               <>
                 <button 
                   onClick={handleBatchShare}
-                  className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                  className="px-3 lg:px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm lg:text-base"
                 >
                   Share ({selectedDocuments.size})
                 </button>
                 <button 
                   onClick={handleBatchDelete}
-                  className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                  className="px-3 lg:px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors text-sm lg:text-base"
                 >
                   Delete ({selectedDocuments.size})
                 </button>
@@ -276,7 +276,7 @@ export default function MyDocuments() {
             )}
             <button 
               onClick={() => setShowUploadModal(true)}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="px-3 lg:px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm lg:text-base"
             >
               Upload Document
             </button>

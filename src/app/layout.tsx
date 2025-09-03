@@ -17,7 +17,7 @@ export default function RootLayout({
       <body className="antialiased">
         <div className="flex">
           <Sidebar />
-          {/* Responsive main content - adjusts margin for sidebar */}
+          {/* Responsive main content - no margin on mobile, left margin on desktop to account for sidebar */}
           <main className="flex-1 lg:ml-64 min-h-screen">
             {children}
           </main>

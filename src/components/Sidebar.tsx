@@ -30,7 +30,7 @@ const Sidebar = () => {
 
   return (
     <>
-      {/* Mobile hamburger button - visible only on mobile */}
+      {/* Responsive mobile hamburger button - visible only on mobile screens */}
       <button
         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-md text-white"
@@ -46,7 +46,7 @@ const Sidebar = () => {
         </svg>
       </button>
 
-      {/* Mobile overlay backdrop */}
+      {/* Mobile overlay backdrop - for closing menu when clicking outside */}
       {isMobileMenuOpen && (
         <div 
           className="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-30"
@@ -54,7 +54,7 @@ const Sidebar = () => {
         />
       )}
 
-      {/* Sidebar - responsive positioning */}
+      {/* Responsive sidebar - slides in/out on mobile, always visible on desktop */}
       <aside 
         className={`
           fixed left-0 top-0 h-full w-64 text-white flex flex-col z-40 transition-transform duration-300 ease-in-out
@@ -101,7 +101,7 @@ const Sidebar = () => {
             <li key={item.href}>
               <Link
                 href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)} // Close mobile menu on navigation
+                onClick={() => setIsMobileMenuOpen(false)} // Close mobile menu on navigation for better UX
                 className={`flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-colors ${
                   pathname === item.href
                     ? 'text-white'

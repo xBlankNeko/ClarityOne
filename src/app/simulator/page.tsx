@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import Modal from '@/components/ui/Modal';
 import Toast from '@/components/ui/Toast';
 import { useToast } from '@/hooks/useToast';
+import { useSpeechRecognition } from '@/hooks/useSpeechRecognition';
 import { getSelectedProfile, generateProfileContext } from '@/utils/profileManagement';
 import { generateFinancialAdvice, OpenRouterMessage } from '@/utils/openrouter';
 import { extractPreferences, updateAccumulatedPreferences, generatePreferencesContext } from '@/utils/preferenceAccumulator';
@@ -48,6 +49,42 @@ export default function Simulator() {
   const [showSaveModal, setShowSaveModal] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Speech recognition integration
+  const {
+    isSupported: isSpeechSupported,
+    isListening,
+    startListening,
+    stopListening
+  } = useSpeechRecognition({
+    onTranscript: (transcript: string) => {
+      // Append the transcript to the current message
+      setCurrentMessage(prev => prev + transcript);
+    },
+    onError: (error: string) => {
+      console.error('Speech recognition error:', error);
+      // Show user-friendly error message
+      if (error.includes('not-allowed')) {
+        showSuccess('Microphone access denied. Please allow microphone permissions to use voice input.');
+      } else if (error.includes('no-speech')) {
+        showSuccess('No speech detected. Please try speaking again.');
+      } else {
+        showSuccess('Speech recognition failed. Please try again.');
+      }
+    },
+    language: 'en-US',
+    continuous: false, // Stop after each phrase for better UX
+    interimResults: true
+  });
+
+  // Handle microphone button click
+  const handleMicrophoneClick = () => {
+    if (isListening) {
+      stopListening();
+    } else {
+      startListening();
+    }
+  };
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -497,9 +534,27 @@ ${preferencesContext}`;
                     onClick={() => fileInputRef.current?.click()}
                     className="px-3 lg:px-4 py-2 lg:py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors text-lg lg:text-xl"
                     title="Attach files"
+                    aria-label="Attach files"
                   >
                     📎
                   </button>
+                  
+                  {/* Speech-to-text microphone button */}
+                  {isSpeechSupported && (
+                    <button
+                      onClick={handleMicrophoneClick}
+                      className={`px-3 lg:px-4 py-2 lg:py-3 rounded-lg transition-all duration-200 text-lg lg:text-xl ${
+                        isListening
+                          ? 'bg-red-500 text-white hover:bg-red-600 animate-pulse'
+                          : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                      }`}
+                      title={isListening ? "Stop voice input" : "Start voice input"}
+                      aria-label={isListening ? "Stop voice input" : "Start voice input"}
+                      aria-pressed={isListening}
+                    >
+                      {isListening ? '⏹️' : '🎤'}
+                    </button>
+                  )}
                   
                   <button
                     onClick={handleSendMessage}

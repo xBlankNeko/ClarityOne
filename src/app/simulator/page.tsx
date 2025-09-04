@@ -12,6 +12,7 @@ import { generatePortfolioContext } from '@/utils/portfolioCustomization';
 import { saveChatHistory, loadChatHistory, clearChatHistory, generateWelcomeMessage } from '@/utils/chatHistory';
 import ChartRenderer, { parseAIResponseForCharts, ChartData } from '@/components/ChartRenderer';
 import ReactMarkdown from 'react-markdown';
+import remarkBreaks from 'remark-breaks';
 
 interface ChatMessage {
   id: string;
@@ -469,8 +470,14 @@ ${preferencesContext}`;
                     /* AI message - full width with padding, no chat bubble */
                     <div className="w-full">
                       <div className="px-4 lg:px-6 py-4 lg:py-6">
-                        <div className="whitespace-pre-wrap text-sm lg:text-base break-words text-gray-900 leading-relaxed">
-                          <ReactMarkdown>{message.content}</ReactMarkdown>
+                          <div className="text-sm lg:text-base break-words text-gray-900 leading-relaxed
+                                      [&>p]:m-0 [&>p+*]:mt-2 [&>h3]:mt-4 [&>h3]:mb-2">
+                            <ReactMarkdown
+                              remarkPlugins={[remarkBreaks]}
+                            >
+                              {message.content}
+                            </ReactMarkdown>
+                          </div>
                         </div>
                         
                         {/* Render charts if available */}
@@ -481,7 +488,6 @@ ${preferencesContext}`;
                             ))}
                           </div>
                         )}
-                      </div>
                     </div>
                   )}
                 </div>

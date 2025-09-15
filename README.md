@@ -131,18 +131,6 @@ The application uses Tailwind CSS for styling with:
 
 The application is production-ready and can be deployed to any platform that supports Next.js:
 
-### Vercel (Recommended)
-
-1. Push your code to a Git repository
-2. Connect your repository to [Vercel](https://vercel.com)
-3. Deploy automatically on every push
-
-### Other Platforms
-
-1. Build the application: `npm run build`
-2. Start the production server: `npm run start`
-3. Deploy the built application to your hosting platform
-
 ## Learn More
 
 - [Next.js Documentation](https://nextjs.org/docs) - Learn about Next.js features and API

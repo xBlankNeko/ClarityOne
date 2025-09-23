@@ -18,6 +18,10 @@ const Sidebar = () => {
     { href: '/simulator', label: 'Simulator', icon: '/icons/simulator.svg' },
     { href: '/meetings', label: 'Meetings', icon: '/icons/meeting.svg' },
     { href: '/my-documents', label: 'Client Documents', icon: '/icons/mydocument.svg' },
+    { href: '/events', label: 'Events', icon: '/icons/events.svg' },
+    { href: '/achievements', label: 'Achievements', icon: '/icons/achievements.svg' },
+    { href: '/notifications', label: 'Notifications', icon: '/icons/notifications.svg' },
+    { href: '/feedback', label: 'Feedback', icon: '/icons/feedback.svg' },
     { href: '/clientprofiles', label: 'Client Profiles', icon: '/icons/clients.svg' },
     { href: '#', label: 'Logout', icon: '/icons/logout.svg' },
   ];
